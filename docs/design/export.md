@@ -114,7 +114,8 @@
 ## 8 实现状态（v1）
 
 - **`internal/export`**：`HTML(src, Options)` 用 MyGo 的 parser（与预览同一棵
-  树）写出 HTML，套上配色（当前方案的明暗色）、排版与打印规则。图片三种处理：
+  树，关掉 `ExtTagFilter` 以保留笔记自带的 `<style>` / `<script>`）写出
+  HTML，套上配色（当前方案的明暗色）、排版与打印规则。图片三种处理：
   写进页面（默认，base64）、放在旁边（`assets/`，同名自动加序号）、省掉（留下
   它的描述）。
 - **`internal/app/export.go`**：File 菜单"导出为…"（HTML / PDF），预览顶栏的

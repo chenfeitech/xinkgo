@@ -24,6 +24,7 @@
 | [design/mygo-0.8.3-upgrade.md](design/mygo-0.8.3-upgrade.md) | **MyGo 0.7.4 → 0.8.3 升级评估**：可升级且零业务代码改动、门禁与打包验证、Markdown 新增扩展的行为变化、真机验收清单 | 升级框架、评估升级影响前 |
 | [design/markdown-style-extensions.md](design/markdown-style-extensions.md) | **Markdown 行内样式扩展调研（0.10.0 基线）**：背景色/字体颜色/临时字号的可行性、三条链路实测、方案对比与推荐路径（未实现） | 规划富文本语法前 |
 | [design/mygo-0.10.0-upgrade.md](design/mygo-0.10.0-upgrade.md) | **MyGo 0.8.3 → 0.10.0 升级评估**：跨过 0.9.x、新增 CLI 间接依赖（无 cgo）、拖拽引擎改动核对、门禁与打包验证、真机验收清单 | 升级框架、评估升级影响前 |
+| [design/mygo-0.11.1-upgrade.md](design/mygo-0.11.1-upgrade.md) | **MyGo 0.10.0 → 0.11.1 升级评估**：GFM tagfilter 对公众号排版与 HTML 导出的影响及修复、门禁与四平台打包验证、真机验收清单 | 升级框架、评估升级影响前 |
 | [../examples/plugins/README.md](../examples/plugins/README.md) | **两个插件示例**：基础能力（C2）与全力支持能力全集（C3）的安装、授权、命令清单、视图入口，以及「不写进插件的能力」准入清单 | 写插件、验证插件机制前 |
 | [plugin-demos.md](plugin-demos.md) | **插件示例使用手册**：要不要编译、两种安装路径的授权差异、逐条命令预期、日志位置与排错清单 | 安装或试用两个 demo 前 |
 | [plugin-development.md](plugin-development.md) | **插件开发指南**：能力准入与黑名单、包结构与 manifest、CommonJS 加载链路、真实能力的 API 映射、CSS 与资源、调试发布；以两个 demo 逐段作案例 | 写插件前 |

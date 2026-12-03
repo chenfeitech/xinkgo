@@ -67,6 +67,21 @@ func TestHTML_theTitleIsEscaped(t *testing.T) {
 	}
 }
 
+// TestHTML_theNotesOwnStyleAndScriptAreWholeTags checks raw HTML the
+// parser's tagfilter would escape: the page keeps it as HTML, as the
+// preview does, and not as the text of the pair.
+func TestHTML_theNotesOwnStyleAndScriptAreWholeTags(t *testing.T) {
+	src := "words\n\n<style>p { margin: 1px }</style>\n\n<script>x()</script>\n"
+	got := page(t, src, Options{})
+	for _, want := range []string{
+		"<style>p { margin: 1px }</style>", "<script>x()</script>",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the page does not say %q:\n%s", want, got)
+		}
+	}
+}
+
 // TestHTML_aPictureIsWrittenIntoThePage checks the way a page stands
 // alone: the picture is in it, and there is nothing beside it to keep.
 func TestHTML_aPictureIsWrittenIntoThePage(t *testing.T) {

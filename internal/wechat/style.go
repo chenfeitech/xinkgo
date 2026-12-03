@@ -48,7 +48,7 @@ func styled(body string, th Theme) string {
 		case closing:
 			closeOf(&open, name)
 			b.WriteString(tag)
-		case name == "script" || name == "style":
+		case strings.EqualFold(name, "script") || strings.EqualFold(name, "style"):
 			// A style sheet and a script are two things the editor of
 			// WeChat throws away, along with what they hold.
 			at = skipThrough(body, at, name)
@@ -59,7 +59,7 @@ func styled(body string, th Theme) string {
 			b.WriteString(boxOf(attrs))
 		default:
 			b.WriteString(withStyle(name, attrs, alone, th.lookOf(name, open)))
-			if !alone && !void[name] {
+			if !alone && !void[strings.ToLower(name)] {
 				open = append(open, name)
 			}
 		}
@@ -160,10 +160,24 @@ func tagEnd(s string, i int) int {
 // skipThrough is the place in s after the tag that closes the one of a
 // kind opened before at: what a style sheet or a script holds.
 func skipThrough(s string, at int, name string) int {
-	if i := strings.Index(s[at:], "</"+name); i >= 0 {
-		if end := strings.IndexByte(s[at+i:], '>'); end >= 0 {
-			return at + i + end + 1
+	for i := at; i < len(s); {
+		j := strings.Index(s[i:], "</")
+		if j < 0 {
+			return len(s)
 		}
+		j += i
+		rest := s[j+2:]
+		if len(rest) > len(name) && strings.EqualFold(rest[:len(name)], name) {
+			c := rest[len(name)]
+			if c != '>' && c != '/' && c != ' ' && c != '\t' && c != '\n' {
+				i = j + 2
+				continue
+			}
+			if end := strings.IndexByte(rest, '>'); end >= 0 {
+				return j + 2 + end + 1
+			}
+		}
+		i = j + 2
 	}
 	return len(s)
 }
@@ -173,7 +187,7 @@ func skipThrough(s string, at int, name string) int {
 // own making may, leaves them as they are.
 func closeOf(open *[]string, name string) {
 	for i := len(*open) - 1; i >= 0; i-- {
-		if (*open)[i] == name {
+		if strings.EqualFold((*open)[i], name) {
 			*open = (*open)[:i]
 			return
 		}

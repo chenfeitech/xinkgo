@@ -76,7 +76,13 @@ type Options struct {
 // HTML is the note in src as a page that stands on its own.
 func HTML(src string, o Options) ([]byte, error) {
 	w := &writer{o: o, used: map[string]bool{}}
-	body, err := w.pictures(parser.Parse(src).HTML())
+	// Since MyGo 0.11 the parser's tagfilter escapes raw <style> and
+	// <script> tags as text, as cmark-gfm does; a page the app writes
+	// itself keeps them as HTML, as the preview does.
+	ext := parser.Default &^ parser.ExtTagFilter
+	d := parser.New(ext)
+	d.Set(src)
+	body, err := w.pictures(d.HTML())
 	if err != nil {
 		return nil, err
 	}

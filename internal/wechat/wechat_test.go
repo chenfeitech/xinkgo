@@ -166,6 +166,22 @@ func TestArticle_aPartOfANotesOwnMakingIsLeftAsItIs(t *testing.T) {
 	}
 }
 
+// TestArticle_aStyleSheetAndAScriptOfTheNotesOwnAreLeftOut checks the raw
+// tags MyGo 0.11's tagfilter escapes: styled drops the pair, contents and
+// all, so the editor of WeChat sees neither a style sheet nor a script.
+func TestArticle_aStyleSheetAndAScriptOfTheNotesOwnAreLeftOut(t *testing.T) {
+	src := "words\n\n<style>p { margin: 1px }</style>\n\n" +
+		"<SCRIPT>x()</SCRIPT>\n\n<div data-x=\"a > b\">more</div>\n"
+	got := article(t, src, Ink, Options{})
+	if strings.Contains(got, "<style") || strings.Contains(got, "margin: 1px") ||
+		strings.Contains(got, "x()") {
+		t.Errorf("the style sheet or the script is in the article:\n%s", got)
+	}
+	if !strings.Contains(got, `data-x="a > b"`) {
+		t.Errorf("the attribute of the note's own is not as it was:\n%s", got)
+	}
+}
+
 // TestPage_theArticleStandsOffTheEdgesOfTheScreen checks the room the
 // page keeps beside the article: the screen of a phone keeps an article
 // off its edges, as WeChat does. The article itself keeps none of it,

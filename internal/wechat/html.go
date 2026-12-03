@@ -6,8 +6,6 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
-
-	"github.com/egoist/mygo/ui/markdown/parser"
 )
 
 // Options is how a note is set out.
@@ -32,7 +30,7 @@ type Options struct {
 // part carries its own look, which is what is put on the clipboard and
 // pasted into the editor of WeChat.
 func Article(src string, o Options) string {
-	body := styled(pictures(parser.Parse(src).HTML(), o), o.Theme)
+	body := styled(pictures(html(src), o), o.Theme)
 	if body == "" {
 		return ""
 	}
