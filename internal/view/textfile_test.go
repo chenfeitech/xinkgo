@@ -226,10 +226,10 @@ func TestExportText_aCodeFileIsExportedAsThePreviewReadsIt(t *testing.T) {
 // TestToolbar_aTextFileHasNoMarkdownButtons checks the toolbar says what
 // a source file is, rather than offering marks that write Markdown.
 func TestToolbar_aTextFileHasNoMarkdownButtons(t *testing.T) {
-	w, _, te := textWindow(t, "app.js", []byte("const x = 1;\n"),
+	w, _, _ := textWindow(t, "app.js", []byte("const x = 1;\n"),
 		config.DefaultMaxTextFileBytes)
 	w.Layout.Right = 0
-	te = ui.NewTester(w.View, 800, 400)
+	te := ui.NewTester(w.View, 800, 400)
 	te.Frame()
 	if !te.HasText(locale.TextFileShownAsSource()) {
 		t.Errorf("the toolbar says %q, want the source note", te.Texts())

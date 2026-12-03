@@ -29,11 +29,6 @@ var monthShort = []string{
 	"Jan", "Feb", "Mar", "Apr", "May", "Jun",
 	"Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 }
-var dayNames = []string{
-	"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
-	"Saturday",
-}
-var dayShort = []string{"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"}
 
 // hour12 is the hour on a twelve-hour clock, 1 to 12.
 func hour12(t time.Time) int {

@@ -9,44 +9,27 @@ import (
 
 // ProviderPreset is one service the user may add without typing its
 // address. Names are the brands themselves, so they read the same in
-// every language; the group labels are said by the catalogs.
+// every language.
 type ProviderPreset struct {
 	ID      string
 	Name    string
 	BaseURL string
-	Group   string
 }
-
-// The groups a preset may stand in, in the order the chooser shows them.
-const (
-	ProviderGroupOverseas = "overseas"
-	ProviderGroupCN       = "cn"
-	ProviderGroupRelay    = "relay"
-	ProviderGroupCustom   = "custom"
-)
 
 // ProviderPresets are the well-known OpenAI-compatible endpoints. Ollama
 // is deliberately absent: it has its own settings group, its own
 // discovery and its own num_ctx / keep_alive parameters.
 var ProviderPresets = []ProviderPreset{
-	{"openai", "OpenAI", "https://api.openai.com/v1",
-		ProviderGroupOverseas},
-	{"anthropic", "Anthropic", "https://api.anthropic.com/v1",
-		ProviderGroupOverseas},
+	{"openai", "OpenAI", "https://api.openai.com/v1"},
+	{"anthropic", "Anthropic", "https://api.anthropic.com/v1"},
 	{"gemini", "Google Gemini",
-		"https://generativelanguage.googleapis.com/v1beta",
-		ProviderGroupOverseas},
-	{"deepseek", "DeepSeek", "https://api.deepseek.com/v1",
-		ProviderGroupCN},
-	{"moonshot", "Kimi / Moonshot", "https://api.moonshot.cn/v1",
-		ProviderGroupCN},
+		"https://generativelanguage.googleapis.com/v1beta"},
+	{"deepseek", "DeepSeek", "https://api.deepseek.com/v1"},
+	{"moonshot", "Kimi / Moonshot", "https://api.moonshot.cn/v1"},
 	{"qwen", "Qwen / DashScope",
-		"https://dashscope.aliyuncs.com/compatible-mode/v1",
-		ProviderGroupCN},
-	{"siliconflow", "SiliconFlow", "https://api.siliconflow.cn/v1",
-		ProviderGroupRelay},
-	{"openrouter", "OpenRouter", "https://openrouter.ai/api/v1",
-		ProviderGroupRelay},
+		"https://dashscope.aliyuncs.com/compatible-mode/v1"},
+	{"siliconflow", "SiliconFlow", "https://api.siliconflow.cn/v1"},
+	{"openrouter", "OpenRouter", "https://openrouter.ai/api/v1"},
 }
 
 // ProviderIDFor is the stable ID of a service at that address. An older

@@ -185,9 +185,10 @@ func NewProvider(e Endpoint) Provider {
 // Ask asks a model, and when it cannot answer, asks again — and then
 // asks the model the user named as the one to fall back on.
 //
-// Only a request that failed before it gave anything back is tried
-// again: an answer that broke off in the middle is not one to ask for
-// twice, for the words would come twice.
+// An attempt that gave even one piece is the answer: the stream is
+// forwarded whole and the loop ends, so words are never said twice. A
+// stream that failed before any piece is retried with the next attempt
+// or the fallback model.
 func Ask(
 	ctx context.Context, cfg config.AiConfig, primary Endpoint,
 	req Request,
@@ -215,7 +216,6 @@ func Ask(
 		for _, model := range models {
 			// All but the first are the way out when the one before
 			// could not answer at all.
-			gave := false
 			for attempt := 0; attempt < attempts; attempt++ {
 				if attempt > 0 {
 					if !sleep(ctx, backoff) {
@@ -233,12 +233,8 @@ func Ask(
 						out <- p
 						return
 					}
-					gave = true
 					out <- p
 				}
-				return
-			}
-			if gave {
 				return
 			}
 		}

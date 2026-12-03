@@ -3,6 +3,7 @@ package vault
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/helightxu/xinkgo/internal/media"
@@ -222,10 +223,16 @@ func TestRegistry_addRemove(t *testing.T) {
 }
 
 // TestNewID_givesDifferentIdentifiers checks that two vaults of the same
-// folder are told apart.
+// folder are told apart, and that both IDs name the folder's hash.
 func TestNewID_givesDifferentIdentifiers(t *testing.T) {
-	if NewID("/notes") == NewID("/notes") {
-		t.Error("two vaults got the same identifier")
+	first, second := NewID("/notes"), NewID("/notes")
+	if first == second {
+		t.Fatal("two vaults got the same identifier")
+	}
+	for _, id := range []string{first, second} {
+		if !strings.HasPrefix(id, "v") || len(id) < 8 {
+			t.Errorf("id %q is not a vault identifier", id)
+		}
 	}
 }
 

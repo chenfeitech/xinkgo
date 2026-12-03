@@ -133,12 +133,16 @@ func TestNormalize_unknownNameIsTheDefault(t *testing.T) {
 }
 
 // TestOf_isTheSameThemeEveryFrame checks that a view, which is drawn
-// every frame, is given the same theme as the frame before: the runtime
-// knows a theme by which one it is.
+// every frame, is given the same theme pointer as the frame before, and
+// that light and dark are two different ones.
 func TestOf_isTheSameThemeEveryFrame(t *testing.T) {
 	for _, s := range All() {
-		if s.Of(false) != s.Of(false) || s.Of(true) != s.Of(true) {
-			t.Errorf("scheme %q gives a new theme every time", s.ID)
+		light, dark := s.Of(false), s.Of(true)
+		if light != s.Of(false) || dark != s.Of(true) {
+			t.Errorf("scheme %q gives a new theme every frame", s.ID)
+		}
+		if light == dark {
+			t.Errorf("scheme %q has one theme for light and dark", s.ID)
 		}
 	}
 }

@@ -41,9 +41,7 @@ func unescapeTags(body string, kinds ...string) string {
 // after the optional '/' of a closing tag, and then the end of the name
 // as the parser's tagfilter reads it.
 func filteredTag(s string, kinds []string) bool {
-	if strings.HasPrefix(s, "/") {
-		s = s[1:]
-	}
+	s = strings.TrimPrefix(s, "/")
 	for _, tag := range kinds {
 		if len(s) <= len(tag) || !strings.EqualFold(s[:len(tag)], tag) {
 			continue

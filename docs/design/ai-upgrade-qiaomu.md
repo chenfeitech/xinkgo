@@ -119,7 +119,7 @@ macOS P0 → Windows P1 → Linux P2。外部 CLI Agent 会同时踩中「外部
 | 工作过程时间线 | 文字 / 已运行 / 已编辑 / 已搜索 / 计划清单按序穿插，完成时折叠「已处理 · 用时」 | `aiTalk` 有 thinking 弱化小字与工具调用小字（`Called`/`Found`），无计划、无折叠、无耗时汇总 | **P2**：复用现有事件，只改呈现 |
 | 按轮变更与撤销 | `TurnChangeTracker` 每轮追踪，四级回退取 before-content；`planRollback` 把文件分成 safe / conflict / untracked，撤销前预检 | `internal/snapshot` 按**文件名**存旧版本（已知缺口：同名两篇不猜、换库找不到），`ai.Verify` 改后只提示不阻断 | **P2**：改成按路径 + 按轮，撤销预检；这是已登记缺口的根治 |
 | 权限档 | 只读（默认）/ 当前库可写 / 桌面完全访问；写入需显式选择，删除进回收站 | 工具集**全只读**，写回必须经 `review` + `snapshot`；没有显式档位 | **P2**：只读 / 当前库可写两档即可；**不做完全访问**（§9） |
-| Prompt 库 | 场景 / 精选 / 用户三组，`{{blank}}` 表单、pinned strip、每条是 Markdown 文件、每条也是命令面板命令、分类搜索 | `AiAction`（6 内置 + 增删改 UI 已在 `settings_quick.go`）、`quickStrip` 上限 8、slash 后能加额外指令（`askingMore`） | **P1**：把 `AiAction` 升级为 Prompt 条目（blanks / 场景 / pinned / 文件化 / 分类），不另起数据模型 |
+| Prompt 库 | 场景 / 精选 / 用户三组，`{{blank}}` 表单、pinned strip、每条是 Markdown 文件、每条也是命令面板命令、分类搜索 | `AiAction`（6 内置 + 增删改 UI 已在设置页）、`quickStrip` 上限 8、slash 后能加额外指令（`askingMore`） | **P1**：把 `AiAction` 升级为 Prompt 条目（blanks / 场景 / pinned / 文件化 / 分类），不另起数据模型 |
 | 首屏场景化 | 按选区 → 阅读上下文 → 今日日记 → 当前笔记 → 库，决定标题与四条建议；无模型源只给「连接模型」 | 空白对话条只有输入框与快捷词 | **P1**：低成本，且能与我们已实现的 Daily notes 联动 |
 | 回复落地 | 复制、追加到今日日记、追加到指定笔记 | 只有评审 → 写回当前笔记 | **P1**：复用 `ensureNote` 与 Daily notes 的今日笔记路径 |
 | 会话管理 | 多会话、标题、最近对话、编辑用户消息就地重发（截断后续分支） | 每笔记一个 `aiSession`，持久化到 `state.AiSessions`；Forget 清空；无会话列表、无编辑重发 | **P2**：先做「按笔记」之外的会话切换，编辑重发后置 |
@@ -166,10 +166,10 @@ Windows/amd64、Windows/arm64 与 Linux/amd64 编译。
    `ui.SidebarSection` 或页内 tab；`ai()` 按组调用，不改 `config.json` 结构。
 6. 顺手修过时的文档描述：[XINKGO_FEATURES.md](../XINKGO_FEATURES.md) §6 与
    [ACCEPTANCE.md](../ACCEPTANCE.md)「已知缺口」仍写「动作没有增删界面」，而
-   `settings_quick.go` 的 `aiQuickWords` 已经能增删改与恢复内置项。规划前先把
+   设置页的动作列表已经能增删改与恢复内置项。规划前先把
    清单对齐，否则会把已完成的事又排进路线。
 
-落点：`internal/app/{ask.go,settings_ai.go,settings_quick.go}`、
+落点：`internal/app/{ask.go,settings_ai.go,settings_ai_presets.go}`、
 `internal/view/{ai_bar.go,ai_talk.go,ai_ask.go}`、`internal/config/ai.go`、
 `internal/snapshot/`、`internal/locale/`。测试：路由优先级、用量渲染、
 快照跨库同名、变量展开、分组渲染（`ui.Tester`）。验收项拟为 L1 ~ L6。
@@ -213,7 +213,7 @@ picker.go,quick.go,review.go}`、`internal/ai/inline.go`、`internal/locale/`。
 解析网页一律 goroutine + `mygo.RunOnMain`。验收项 L7 ~ L16。
 
 实际落点：`config/{ai.go,ai_providers.go}`（服务商、迁移、预设、blanks 解析）、
-`app/{settings_ai_provider.go,settings_quick.go,ask.go,ai_reply.go}`、
+`app/{settings_ai_provider.go,settings_ai_presets.go,ask.go,ai_reply.go}`、
 `view/{ai_p1.go,ai_bar.go,ai_talk.go,ai_ask.go,quick.go}`、`ai/inline.go`、
 `state/recent_models.go`、`internal/locale/`。验收项
 [ACCEPTANCE.md](../ACCEPTANCE.md) M1 ~ M8。

@@ -14,7 +14,7 @@ import (
 // cannot widen the tab.
 const (
 	webTabWidth      float32 = 150
-	webTabTitleRunes         = 18
+	webTabTitleRunes int     = 18
 )
 
 // shortWebTitle bounds a page title by runes, not bytes, so a Chinese

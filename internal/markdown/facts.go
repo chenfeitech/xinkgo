@@ -202,7 +202,7 @@ func runLength(chars []rune, from int, c rune) int {
 // being what stands before any title in quotes, without angle brackets.
 func collectLinks(line string, lineNo int, out *[]Link) {
 	for i := 0; i < len(line); {
-		open := -1
+		open := 0
 		switch {
 		case line[i] == '[':
 			open = i

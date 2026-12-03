@@ -60,7 +60,7 @@
 | `settings.go` | 602 — 窗口、导航、页签、状态读写、共用控件（toggle / slider / choice / field / group） |
 | `settings_ai.go` | 1069 — AI 一页（模型、技能、Ollama） |
 | `settings_vault.go` | 226 — 库管理一页 |
-| `settings_quick.go` | 265 — 快捷动作一页 |
+| `settings_ai_presets.go` | 动作与提示词和快捷词一页（含行编辑器与共用控件） |
 | `settings_preview.go` | 130 — 预览一页 |
 | `settings_appearance.go` | 97 — 外观与配色一页 |
 | `settings_config.go` | 93 — 配置文件的导入导出 |

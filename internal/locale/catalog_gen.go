@@ -3482,46 +3482,6 @@ func (msgs Messages) AiProviderNone() string {
 	return Catalog.Format(msgs.locale, "aiProviderNone", nil)
 }
 
-// AiProviderGroupOverseas says "Overseas"
-// in the language the app shows.
-func AiProviderGroupOverseas() string { return In(i18n.Locale()).AiProviderGroupOverseas() }
-
-// AiProviderGroupOverseas says "Overseas"
-// in the language of msgs.
-func (msgs Messages) AiProviderGroupOverseas() string {
-	return Catalog.Format(msgs.locale, "aiProviderGroupOverseas", nil)
-}
-
-// AiProviderGroupCN says "China"
-// in the language the app shows.
-func AiProviderGroupCN() string { return In(i18n.Locale()).AiProviderGroupCN() }
-
-// AiProviderGroupCN says "China"
-// in the language of msgs.
-func (msgs Messages) AiProviderGroupCN() string {
-	return Catalog.Format(msgs.locale, "aiProviderGroupCN", nil)
-}
-
-// AiProviderGroupRelay says "Aggregators"
-// in the language the app shows.
-func AiProviderGroupRelay() string { return In(i18n.Locale()).AiProviderGroupRelay() }
-
-// AiProviderGroupRelay says "Aggregators"
-// in the language of msgs.
-func (msgs Messages) AiProviderGroupRelay() string {
-	return Catalog.Format(msgs.locale, "aiProviderGroupRelay", nil)
-}
-
-// AiProviderGroupCustom says "Custom"
-// in the language the app shows.
-func AiProviderGroupCustom() string { return In(i18n.Locale()).AiProviderGroupCustom() }
-
-// AiProviderGroupCustom says "Custom"
-// in the language of msgs.
-func (msgs Messages) AiProviderGroupCustom() string {
-	return Catalog.Format(msgs.locale, "aiProviderGroupCustom", nil)
-}
-
 // AiProviderSave says "Add"
 // in the language the app shows.
 func AiProviderSave() string { return In(i18n.Locale()).AiProviderSave() }
@@ -3540,26 +3500,6 @@ func AiProviderCancel() string { return In(i18n.Locale()).AiProviderCancel() }
 // in the language of msgs.
 func (msgs Messages) AiProviderCancel() string {
 	return Catalog.Format(msgs.locale, "aiProviderCancel", nil)
-}
-
-// AiProviderGroup says "Service"
-// in the language the app shows.
-func AiProviderGroup() string { return In(i18n.Locale()).AiProviderGroup() }
-
-// AiProviderGroup says "Service"
-// in the language of msgs.
-func (msgs Messages) AiProviderGroup() string {
-	return Catalog.Format(msgs.locale, "aiProviderGroup", nil)
-}
-
-// AiProviderGroupNote says "Models fetched from this address"
-// in the language the app shows.
-func AiProviderGroupNote() string { return In(i18n.Locale()).AiProviderGroupNote() }
-
-// AiProviderGroupNote says "Models fetched from this address"
-// in the language of msgs.
-func (msgs Messages) AiProviderGroupNote() string {
-	return Catalog.Format(msgs.locale, "aiProviderGroupNote", nil)
 }
 
 // AiReplyCopy says "Copy"
@@ -3904,16 +3844,6 @@ func AiSessionsNone() string { return In(i18n.Locale()).AiSessionsNone() }
 // in the language of msgs.
 func (msgs Messages) AiSessionsNone() string {
 	return Catalog.Format(msgs.locale, "aiSessionsNone", nil)
-}
-
-// AiAtHint says "Type @ to attach a note"
-// in the language the app shows.
-func AiAtHint() string { return In(i18n.Locale()).AiAtHint() }
-
-// AiAtHint says "Type @ to attach a note"
-// in the language of msgs.
-func (msgs Messages) AiAtHint() string {
-	return Catalog.Format(msgs.locale, "aiAtHint", nil)
 }
 
 // AiAtAttached says "Attached {name}"
@@ -4586,36 +4516,6 @@ func AiSettingOutputLanguageNote() string { return In(i18n.Locale()).AiSettingOu
 // in the language of msgs.
 func (msgs Messages) AiSettingOutputLanguageNote() string {
 	return Catalog.Format(msgs.locale, "aiSettingOutputLanguageNote", nil)
-}
-
-// AiOutputAuto says "Follow the note"
-// in the language the app shows.
-func AiOutputAuto() string { return In(i18n.Locale()).AiOutputAuto() }
-
-// AiOutputAuto says "Follow the note"
-// in the language of msgs.
-func (msgs Messages) AiOutputAuto() string {
-	return Catalog.Format(msgs.locale, "aiOutputAuto", nil)
-}
-
-// AiOutputZh says "Chinese"
-// in the language the app shows.
-func AiOutputZh() string { return In(i18n.Locale()).AiOutputZh() }
-
-// AiOutputZh says "Chinese"
-// in the language of msgs.
-func (msgs Messages) AiOutputZh() string {
-	return Catalog.Format(msgs.locale, "aiOutputZh", nil)
-}
-
-// AiOutputEn says "English"
-// in the language the app shows.
-func AiOutputEn() string { return In(i18n.Locale()).AiOutputEn() }
-
-// AiOutputEn says "English"
-// in the language of msgs.
-func (msgs Messages) AiOutputEn() string {
-	return Catalog.Format(msgs.locale, "aiOutputEn", nil)
 }
 
 // AiSettingTimeout says "How long an answer may take (s)"
@@ -5426,26 +5326,6 @@ func AiModelSpeaksNote() string { return In(i18n.Locale()).AiModelSpeaksNote() }
 // in the language of msgs.
 func (msgs Messages) AiModelSpeaksNote() string {
 	return Catalog.Format(msgs.locale, "aiModelSpeaksNote", nil)
-}
-
-// AiSpeaksOllama says "Ollama"
-// in the language the app shows.
-func AiSpeaksOllama() string { return In(i18n.Locale()).AiSpeaksOllama() }
-
-// AiSpeaksOllama says "Ollama"
-// in the language of msgs.
-func (msgs Messages) AiSpeaksOllama() string {
-	return Catalog.Format(msgs.locale, "aiSpeaksOllama", nil)
-}
-
-// AiSpeaksOpenai says "OpenAI-compatible"
-// in the language the app shows.
-func AiSpeaksOpenai() string { return In(i18n.Locale()).AiSpeaksOpenai() }
-
-// AiSpeaksOpenai says "OpenAI-compatible"
-// in the language of msgs.
-func (msgs Messages) AiSpeaksOpenai() string {
-	return Catalog.Format(msgs.locale, "aiSpeaksOpenai", nil)
 }
 
 // AiGroupAbilities says "What it can do"
@@ -6546,16 +6426,6 @@ func (msgs Messages) MenuPlugins() string {
 	return Catalog.Format(msgs.locale, "menuPlugins", nil)
 }
 
-// TitlePlugins says "Plugins"
-// in the language the app shows.
-func TitlePlugins() string { return In(i18n.Locale()).TitlePlugins() }
-
-// TitlePlugins says "Plugins"
-// in the language of msgs.
-func (msgs Messages) TitlePlugins() string {
-	return Catalog.Format(msgs.locale, "titlePlugins", nil)
-}
-
 // PluginTabInstalled says "Installed"
 // in the language the app shows.
 func PluginTabInstalled() string { return In(i18n.Locale()).PluginTabInstalled() }
@@ -6624,26 +6494,6 @@ func PluginInstalled() string { return In(i18n.Locale()).PluginInstalled() }
 // in the language of msgs.
 func (msgs Messages) PluginInstalled() string {
 	return Catalog.Format(msgs.locale, "pluginInstalled", nil)
-}
-
-// PluginEnable says "Enable"
-// in the language the app shows.
-func PluginEnable() string { return In(i18n.Locale()).PluginEnable() }
-
-// PluginEnable says "Enable"
-// in the language of msgs.
-func (msgs Messages) PluginEnable() string {
-	return Catalog.Format(msgs.locale, "pluginEnable", nil)
-}
-
-// PluginDisable says "Disable"
-// in the language the app shows.
-func PluginDisable() string { return In(i18n.Locale()).PluginDisable() }
-
-// PluginDisable says "Disable"
-// in the language of msgs.
-func (msgs Messages) PluginDisable() string {
-	return Catalog.Format(msgs.locale, "pluginDisable", nil)
 }
 
 // PluginReload says "Reload"
@@ -6716,26 +6566,6 @@ func PluginUninstalledOK(name string) string { return In(i18n.Locale()).PluginUn
 // in the language of msgs.
 func (msgs Messages) PluginUninstalledOK(name string) string {
 	return Catalog.Format(msgs.locale, "pluginUninstalledOK", map[string]any{"name": name})
-}
-
-// PluginLevel says "Level"
-// in the language the app shows.
-func PluginLevel() string { return In(i18n.Locale()).PluginLevel() }
-
-// PluginLevel says "Level"
-// in the language of msgs.
-func (msgs Messages) PluginLevel() string {
-	return Catalog.Format(msgs.locale, "pluginLevel", nil)
-}
-
-// PluginRequired says "Required"
-// in the language the app shows.
-func PluginRequired() string { return In(i18n.Locale()).PluginRequired() }
-
-// PluginRequired says "Required"
-// in the language of msgs.
-func (msgs Messages) PluginRequired() string {
-	return Catalog.Format(msgs.locale, "pluginRequired", nil)
 }
 
 // PluginGrants says "Grants"
@@ -6886,16 +6716,6 @@ func PluginDisabled() string { return In(i18n.Locale()).PluginDisabled() }
 // in the language of msgs.
 func (msgs Messages) PluginDisabled() string {
 	return Catalog.Format(msgs.locale, "pluginDisabled", nil)
-}
-
-// PluginReloaded says "reloaded"
-// in the language the app shows.
-func PluginReloaded() string { return In(i18n.Locale()).PluginReloaded() }
-
-// PluginReloaded says "reloaded"
-// in the language of msgs.
-func (msgs Messages) PluginReloaded() string {
-	return Catalog.Format(msgs.locale, "pluginReloaded", nil)
 }
 
 // PluginInstallRefused says "install refused"
@@ -8216,16 +8036,6 @@ func TplPickerCreate() string { return In(i18n.Locale()).TplPickerCreate() }
 // in the language of msgs.
 func (msgs Messages) TplPickerCreate() string {
 	return Catalog.Format(msgs.locale, "tplPickerCreate", nil)
-}
-
-// TplPickerEmpty says "Set a template folder in Templates options first."
-// in the language the app shows.
-func TplPickerEmpty() string { return In(i18n.Locale()).TplPickerEmpty() }
-
-// TplPickerEmpty says "Set a template folder in Templates options first."
-// in the language of msgs.
-func (msgs Messages) TplPickerEmpty() string {
-	return Catalog.Format(msgs.locale, "tplPickerEmpty", nil)
 }
 
 // GroupWebView says "Web viewer"
