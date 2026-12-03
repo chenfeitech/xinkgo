@@ -37,6 +37,7 @@ func (w *Workspace) OpenPalette() {
 	w.paletteOpen = true
 	w.paletteQuery = ""
 	w.paletteChosen = 0
+	w.paletteCache.invalidate()
 	// The keys go to the field as the palette opens, and not every
 	// frame: the user must be able to click an answer.
 	w.paletteFocus = true
@@ -127,6 +128,7 @@ func (w *Workspace) choose(i int) {
 		return
 	}
 	w.paletteOpen = false
+	w.paletteCache.invalidate()
 	if items[i].Skill != nil {
 		w.useSkill(*items[i].Skill)
 		return
@@ -201,10 +203,15 @@ func (p paletteItem) key() string {
 // and with them the skills a model may be told to use and the app's own
 // actions over a note.
 func (w *Workspace) paletteItems() []paletteItem {
+	if items, ok := w.paletteCache.get(w); ok {
+		return items
+	}
 	items := w.noteItems()
 	items = append(items, w.skillItems()...)
 	items = append(items, w.actionItems()...)
-	return append(items, w.pluginItems()...)
+	items = append(items, w.pluginItems()...)
+	w.paletteCache.put(w, items)
+	return items
 }
 
 // pluginItems is the commands of the enabled plugins that the search

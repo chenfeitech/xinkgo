@@ -98,9 +98,11 @@ func (s *appState) publishSkills() {
 	}
 	if !s.config.Ai.SkillsEnabled {
 		s.ws.Skills = nil
+		s.ws.InvalidatePalette()
 		return
 	}
 	s.ws.Skills = skill.Enabled(s.skills, s.config.Ai.DisabledSkills)
+	s.ws.InvalidatePalette()
 }
 
 // publishActions is what the window is given: the app's own actions over
@@ -111,6 +113,7 @@ func (s *appState) publishActions() {
 		return
 	}
 	s.ws.Actions = config.EnabledActions(s.config.Ai.Actions)
+	s.ws.InvalidatePalette()
 }
 
 // snapshotNote keeps what a note said before a revision was written into

@@ -54,9 +54,8 @@ func Match(text, query string) Result {
 	if query == "" {
 		return Result{Text: text}
 	}
-	chars := []rune(strings.ToLower(text))
+	chars := []rune(text)
 	want := []rune(strings.ToLower(query))
-	lower := []rune(text)
 
 	positions := make([]int, 0, len(want))
 	score := 0
@@ -65,7 +64,7 @@ func Match(text, query string) Result {
 		if found >= len(want) {
 			break
 		}
-		if chars[i] != want[found] {
+		if unicode.ToLower(chars[i]) != want[found] {
 			continue
 		}
 		// What this letter is worth: it was found, and perhaps beside
@@ -76,8 +75,8 @@ func Match(text, query string) Result {
 		}
 		if i == 0 {
 			score += atStart
-		} else if strings.ContainsRune(separators, lower[i-1]) ||
-			(unicode.IsLower(lower[i-1]) && unicode.IsUpper(lower[i])) {
+		} else if strings.ContainsRune(separators, chars[i-1]) ||
+			(unicode.IsLower(chars[i-1]) && unicode.IsUpper(chars[i])) {
 			score += atWord
 		}
 		positions = append(positions, i)
@@ -86,7 +85,9 @@ func Match(text, query string) Result {
 	if found < len(want) {
 		return Result{Text: text}
 	}
-	if strings.HasPrefix(strings.ToLower(text), strings.ToLower(query)) {
+	lowerQuery := string(want)
+	lowerText := strings.ToLower(text)
+	if strings.HasPrefix(lowerText, lowerQuery) {
 		score += prefix
 	}
 	score -= len(chars) / long

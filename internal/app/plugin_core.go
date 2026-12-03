@@ -118,6 +118,7 @@ func (h *pluginHost) publishCoreContributions() {
 		ws.PluginCommands = commands
 		ws.PluginRibbon = ribbon
 		ws.PluginViews = views
+		ws.InvalidatePalette()
 		if ws.PluginViewActive != "" && !viewInList(views,
 			ws.PluginViewActive) {
 			ws.PluginViewActive = ""

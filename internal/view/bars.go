@@ -351,7 +351,7 @@ func (w *Workspace) statusBar(c *ui.Context) {
 	count := ""
 	if w.coreOn(CoreWordCount) {
 		if n := w.Tabs.ActiveNote(); n != nil && !n.Preview {
-			count = locale.StatusWordCount(strconv.Itoa(wordsIn(n.Note.Text)))
+			count = locale.StatusWordCount(strconv.Itoa(w.wordsFor(n)))
 		}
 	}
 	// Shrink(0) keeps the fixed height when the panels above want more

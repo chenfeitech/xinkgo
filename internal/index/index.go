@@ -28,6 +28,10 @@ import (
 type Index struct {
 	mu sync.RWMutex
 
+	// rev counts every change to what the index knows. A cache keyed by
+	// it is fresh only while the index has not been rebuilt or a note in
+	// it has not changed.
+	rev  uint64
 	root string
 	// notes is the truth of the index: what each note holds.
 	notes map[string]*Note
@@ -107,6 +111,14 @@ func (x *Index) Root() string {
 	return x.root
 }
 
+// Rev is how many changes the index has had. Equal values mean nothing
+// in it has changed, so a view may keep what it worked out from it.
+func (x *Index) Rev() uint64 {
+	x.mu.RLock()
+	defer x.mu.RUnlock()
+	return x.rev
+}
+
 // Paths is every note in the index, sorted.
 func (x *Index) Paths() []string {
 	x.mu.RLock()
@@ -152,6 +164,7 @@ func (x *Index) Headings(path string) []markdown.Heading {
 func (x *Index) Build(root string, paths []string) {
 	x.mu.Lock()
 	x.root = root
+	x.rev++
 	x.notes = map[string]*Note{}
 	x.byName = map[string][]string{}
 	x.byRelPath = map[string]string{}
@@ -192,6 +205,7 @@ func (x *Index) Put(path, text string) {
 
 	x.mu.Lock()
 	defer x.mu.Unlock()
+	x.rev++
 	x.detach(path)
 	x.attachKeys(note)
 	x.attachLinks(path)
@@ -201,6 +215,7 @@ func (x *Index) Put(path, text string) {
 func (x *Index) Remove(path string) {
 	x.mu.Lock()
 	defer x.mu.Unlock()
+	x.rev++
 	x.detach(path)
 }
 

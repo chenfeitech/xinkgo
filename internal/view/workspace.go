@@ -201,6 +201,13 @@ type Workspace struct {
 	themeName string
 	themeDark bool
 
+	// previewCache is the text the preview was given for the note on
+	// show, and wordsCache its word count. Both are made again when the
+	// note's text, the settings they read, or the index they resolve
+	// links against has changed, rather than on every frame.
+	previewCache previewTextCache
+	wordsCache   wordCountCache
+
 	// scroll is what the note and the preview follow each other by: one
 	// is scrolled by the user, and the other is brought to it.
 	scroll scrollFollow
@@ -211,6 +218,11 @@ type Workspace struct {
 	paletteQuery  string
 	paletteChosen int
 	paletteFocus  bool
+	// paletteCache holds the answers of the last frame. The lists the
+	// palette searches are unchanged between frames of the same query,
+	// so an index rebuild or a change to the actions, skills and plugin
+	// commands is what makes them be worked out again.
+	paletteCache paletteItemsCache
 	// pickerState is the template chooser the app opens for a command.
 	pickerState Picker
 

@@ -259,6 +259,22 @@ func (w *Workspace) markdownOptions(
 // in double brackets made into ones that can be clicked, and any other
 // text file as a block of source, with the language its name names.
 func (w *Workspace) previewText(n *OpenNote) string {
+	indexRev := uint64(0)
+	if w.Index != nil {
+		indexRev = w.Index.Rev()
+	}
+	key := previewKeyOf(w.Config, n.Info)
+	if text, ok := w.previewCache.get(n, key, indexRev); ok {
+		return text
+	}
+	text := w.previewTextUncached(n)
+	w.previewCache.put(n, key, indexRev, text)
+	return text
+}
+
+// previewTextUncached is the preview text worked out from the note. It
+// is called only when the note, the index or a setting it reads changed.
+func (w *Workspace) previewTextUncached(n *OpenNote) string {
 	// A file the app only shows is not read as Markdown: a picture is
 	// shown as the picture it is, and the rest are said in a line.
 	if n.Preview {

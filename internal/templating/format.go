@@ -12,6 +12,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -166,16 +167,28 @@ type parsedDate struct {
 	pm                               *bool
 }
 
-// Parse is the inverse of Format. A format without a year, month and day
-// cannot name one date, so it is refused rather than guessed.
-func Parse(name, format string) (time.Time, error) {
+// parsePlan is a format read once: its compiled expression and the
+// tokens its capture groups stand for. A daily-note folder may hold
+// hundreds of names of one format, so compiling the expression for each
+// one is work with no result of its own.
+type parsePlan struct {
+	rx    *regexp.Regexp
+	names []string
+}
+
+var parsePlans sync.Map // format → parsePlan
+
+func planFor(format string) (parsePlan, error) {
+	if cached, ok := parsePlans.Load(format); ok {
+		return cached.(parsePlan), nil
+	}
 	pieces, err := compile(format)
 	if err != nil {
-		return time.Time{}, err
+		return parsePlan{}, err
 	}
 	var pattern strings.Builder
 	pattern.WriteByte('^')
-	var names []string
+	names := make([]string, 0, len(pieces))
 	for _, one := range pieces {
 		if one.Token == "" {
 			pattern.WriteString(regexp.QuoteMeta(one.Literal))
@@ -188,14 +201,26 @@ func Parse(name, format string) (time.Time, error) {
 	pattern.WriteByte('$')
 	rx, err := regexp.Compile(pattern.String())
 	if err != nil {
+		return parsePlan{}, err
+	}
+	plan := parsePlan{rx: rx, names: names}
+	parsePlans.Store(format, plan)
+	return plan, nil
+}
+
+// Parse is the inverse of Format. A format without a year, month and day
+// cannot name one date, so it is refused rather than guessed.
+func Parse(name, format string) (time.Time, error) {
+	plan, err := planFor(format)
+	if err != nil {
 		return time.Time{}, err
 	}
-	match := rx.FindStringSubmatch(name)
+	match := plan.rx.FindStringSubmatch(name)
 	if match == nil {
 		return time.Time{}, fmt.Errorf("%q is not a note name of %q", name, format)
 	}
 	p := parsedDate{}
-	for i, name := range names {
+	for i, name := range plan.names {
 		if err := applyToken(&p, name, match[i+1]); err != nil {
 			return time.Time{}, err
 		}
