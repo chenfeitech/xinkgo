@@ -21,8 +21,6 @@ func (s *appState) previewSettings(c *ui.Context) {
 		&s.draft.cfg.Preview.SyncMode, syncModes, syncModeName)
 	choiceNamed(c, locale.SettingImages(), locale.SettingImagesNote(),
 		&s.draft.cfg.Preview.ImageDisplay, imageShows, imageShowName)
-	slider(c, locale.SettingImageWidth(), locale.SettingImageWidthNote(),
-		&s.draft.imageWidth, 20, 100)
 	choiceNamed(c, locale.SettingLinkOpen(), locale.SettingLinkOpenNote(),
 		&s.draft.cfg.Preview.LinkOpen, linkOpens, linkOpenName)
 	slider(c, locale.SettingMaxWidth(), locale.SettingMaxWidthNote(),

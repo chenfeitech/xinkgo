@@ -52,10 +52,6 @@ func TestLoad_missingFileGivesDefaults(t *testing.T) {
 // fills every one of them in, instead of leaving zeroes.
 func TestLoad_emptyObjectGivesDefaults(t *testing.T) {
 	cfg := load(t, `{}`)
-	if cfg.Basic.IconSize != Default().Basic.IconSize {
-		t.Errorf("icon size %d, want %d", cfg.Basic.IconSize,
-			Default().Basic.IconSize)
-	}
 	if cfg.Editor.Font.Family != Default().Editor.Font.Family {
 		t.Errorf("editor font %q, want %q", cfg.Editor.Font.Family,
 			Default().Editor.Font.Family)
@@ -145,9 +141,9 @@ func TestSaveLoad_roundTrip(t *testing.T) {
 // put in the file by hand.
 func TestSanitize_clampsOutOfRangeValues(t *testing.T) {
 	cfg := load(t, `{
-		"basic":{"appearance":"twilight","theme":"neon","icon_size":999},
+		"basic":{"appearance":"twilight","theme":"neon"},
 		"editor":{"auto_save_delay_ms":1,"indent":{"tab_size":99}},
-		"preview":{"image_width_percent":5,"max_width":99999,"density":"airy"}
+		"preview":{"max_width":99999,"density":"airy"}
 	}`)
 	if cfg.Basic.Appearance != AppearanceSystem {
 		t.Errorf("appearance %q, want %q", cfg.Basic.Appearance,
@@ -156,17 +152,11 @@ func TestSanitize_clampsOutOfRangeValues(t *testing.T) {
 	if cfg.Basic.Theme != theme.Default {
 		t.Errorf("theme %q, want %q", cfg.Basic.Theme, theme.Default)
 	}
-	if cfg.Basic.IconSize != 48 {
-		t.Errorf("icon size %d, want 48", cfg.Basic.IconSize)
-	}
 	if cfg.Editor.AutoSaveDelayMs != 200 {
 		t.Errorf("delay %d, want 200", cfg.Editor.AutoSaveDelayMs)
 	}
 	if cfg.Editor.Indent.TabSize != 16 {
 		t.Errorf("tab size %d, want 16", cfg.Editor.Indent.TabSize)
-	}
-	if cfg.Preview.ImageWidthPercent != 20 {
-		t.Errorf("image width %d, want 20", cfg.Preview.ImageWidthPercent)
 	}
 	if cfg.Preview.MaxWidth != 4096 {
 		t.Errorf("max width %d, want 4096", cfg.Preview.MaxWidth)
@@ -549,16 +539,12 @@ func TestDefault_hasBuiltinActions(t *testing.T) {
 }
 
 // TestSanitize_aiDropsUnusableEntries checks the AI settings: models without
-// an id go, routes to models that are gone are cleared, and auto-apply
-// stays off however the file sets it.
+// an id go, and routes to models that are gone are cleared.
 func TestSanitize_aiDropsUnusableEntries(t *testing.T) {
-	cfg := load(t, `{"ai":{"auto_apply":true,
+	cfg := load(t, `{"ai":{
 		"models":[{"id":" "},{"id":"m1","enabled":true},{"id":"m1"}],
 		"default_model":"gone","fallback_model":"m1",
 		"route":{"chat":"gone","action":"m1"}}}`)
-	if cfg.Ai.AutoApply {
-		t.Error("auto-apply stayed on")
-	}
 	if len(cfg.Ai.Models) != 1 || cfg.Ai.Models[0].ID != "m1" {
 		t.Errorf("models %+v, want only m1", cfg.Ai.Models)
 	}

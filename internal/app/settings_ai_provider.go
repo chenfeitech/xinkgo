@@ -332,7 +332,6 @@ func (s *appState) commitProvider() {
 	cfg.Providers = append(cfg.Providers, config.AiProvider{
 		ID: id, Name: name, BaseURL: address,
 		ApiKeySource: d.keyFrom, PlainKey: d.key,
-		ShowInPicker: true,
 	})
 	*d = aiProviderDraft{}
 }

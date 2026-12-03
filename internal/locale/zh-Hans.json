@@ -129,8 +129,6 @@
   "settingSyncModeNote": "按滚动位置、按顶部标题，或停笔之后再跟随",
   "settingImages": "图片",
   "settingImagesNote": "与正文同宽显示，或者完全不显示",
-  "settingImageWidth": "图片宽度（%）",
-  "settingImageWidthNote": "图片占正文宽度的比例",
   "settingLinkOpen": "打开链接",
   "settingLinkOpenNote": "在应用内打开，还是用浏览器打开",
   "settingMaxWidth": "正文最大宽度",

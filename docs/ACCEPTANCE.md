@@ -271,7 +271,6 @@ Loop 在提问处结束本轮、问题卡渲染与跳过、私密回答不落盘
 |---|---|
 | ~~面板隐藏~~ | 已补：设置 ▸ Window 里两个开关（见 E1） |
 | 编辑区 Markdown 装饰 | 行首标记淡化等待自研 tokenizer（R-4.10） |
-| 图片宽度百分比 | `preview.image_width_percent` 目前只存不生效（MyGo 的 Markdown 视图没有图片宽度选项） |
 | YAML / TOML 只认不校验 | `internal/datafile` 能识别 `.yaml` / `.toml` 并渲染，但**不做语法校验**：网络取不到 `gopkg.in/yaml.v3`，不引入手写解析器（见 C9） |
 | ~~批量标签任务没有入口~~ | 已补：`internal/app/tasks_window.go`，菜单 ▸ Library tasks…（见 D17） |
 | ~~AI 改完的校验与快照轮转~~ | 已补：`internal/ai/verify.go` 校验 + `internal/snapshot` 快照（见 D18 / D19） |

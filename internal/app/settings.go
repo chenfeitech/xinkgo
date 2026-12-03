@@ -65,7 +65,7 @@ type settings struct {
 	// What the sliders hold: they count in whole numbers of their own,
 	// and are put back into the copy as they move.
 	size, lineHeight, treeSize float64
-	imageWidth, width, delay   float64
+	width, delay               float64
 	indent                     float64
 	// How far the text of a pane stands from its edges: the note's own,
 	// and the preview's, whose foot and top are a knob of their own.
@@ -383,7 +383,6 @@ func (st *settings) read(c *config.AppConfig) {
 	st.size = float64(c.Editor.Font.Size)
 	st.lineHeight = float64(c.Editor.Font.LineHeight)
 	st.treeSize = float64(c.Basic.TreeFont.Size)
-	st.imageWidth = float64(c.Preview.ImageWidthPercent)
 	st.width = float64(c.Preview.MaxWidth)
 	st.delay = float64(c.Editor.AutoSaveDelayMs)
 	st.indent = float64(c.Editor.Indent.TabSize)
@@ -409,7 +408,6 @@ func (st *settings) write(c *config.AppConfig) {
 	c.Editor.Font.Size = float32(st.size)
 	c.Editor.Font.LineHeight = float32(st.lineHeight)
 	c.Basic.TreeFont.Size = float32(st.treeSize)
-	c.Preview.ImageWidthPercent = uint32(st.imageWidth)
 	c.Preview.MaxWidth = uint32(st.width)
 	c.Editor.AutoSaveDelayMs = uint64(st.delay)
 	c.Editor.Indent.TabSize = uint32(st.indent)

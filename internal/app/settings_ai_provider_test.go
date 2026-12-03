@@ -33,7 +33,7 @@ func TestCommitProvider_addsOneService(t *testing.T) {
 		t.Fatalf("providers = %+v", s.draft.cfg.Ai.Providers)
 	}
 	p := s.draft.cfg.Ai.Providers[0]
-	if p.ID == "" || p.Name != "OpenAI" || !p.ShowInPicker {
+	if p.ID == "" || p.Name != "OpenAI" {
 		t.Errorf("provider = %+v", p)
 	}
 	if s.draft.aiProviders.draft.open {

@@ -119,7 +119,6 @@ type BasicConfig struct {
 	// as internal/theme keeps them.
 	Theme        string     `json:"theme"`
 	Language     string     `json:"language"`
-	IconSize     uint32     `json:"icon_size"`
 	TreeFont     FontConfig `json:"tree_font"`
 	ShowAllFiles bool       `json:"show_all_files"`
 }
@@ -161,21 +160,19 @@ type PreviewConfig struct {
 	Font FontConfig `json:"font"`
 	// LegacyCodeTheme is the code theme of versions that had it here; it
 	// is read once, moved into Highlight.Theme, and never written again.
-	LegacyCodeTheme   *string `json:"legacy_code_theme,omitempty"`
-	ImageDisplay      string  `json:"image_display"`
-	ImageWidthPercent uint32  `json:"image_width_percent"`
-	LinkOpen          string  `json:"link_open"`
-	SyncScroll        bool    `json:"sync_scroll"`
-	SyncMode          string  `json:"sync_mode"`
+	LegacyCodeTheme *string `json:"legacy_code_theme,omitempty"`
+	ImageDisplay    string  `json:"image_display"`
+	LinkOpen        string  `json:"link_open"`
+	SyncScroll      bool    `json:"sync_scroll"`
+	SyncMode        string  `json:"sync_mode"`
 	// PaddingX is how far what is read stands from the sides of the
 	// preview's pane, and PaddingY from its top and its foot, in DIPs:
 	// what keeps a note off the edges of the pane it is read in, and off
 	// the line that parts it from the note's own.
-	PaddingX        uint32 `json:"padding_x"`
-	PaddingY        uint32 `json:"padding_y"`
-	MaxWidth        uint32 `json:"max_width"`
-	Density         string `json:"density"`
-	DebugScrollSync bool   `json:"debug_scroll_sync"`
+	PaddingX uint32 `json:"padding_x"`
+	PaddingY uint32 `json:"padding_y"`
+	MaxWidth uint32 `json:"max_width"`
+	Density  string `json:"density"`
 	// Wechat is the style a note is set out in for WeChat, as
 	// internal/wechat names them: "" for the note as Markdown reads it,
 	// which is the way a first start has it, and the way it is read
@@ -227,7 +224,6 @@ func Default() AppConfig {
 			Appearance:   AppearanceSystem,
 			Theme:        theme.Default,
 			Language:     LanguageSystem,
-			IconSize:     16,
 			TreeFont:     bodyFont(),
 			ShowAllFiles: true,
 		},
@@ -245,17 +241,15 @@ func Default() AppConfig {
 			DataFile:         DataFileConfig{Indent: 2, MaxFormatBytes: 1_000_000},
 		},
 		Preview: PreviewConfig{
-			Font:              bodyFont(),
-			ImageDisplay:      ImageFitWidth,
-			ImageWidthPercent: 100,
-			LinkOpen:          LinkInApp,
-			SyncScroll:        true,
-			SyncMode:          SyncRatio,
-			PaddingX:          DefaultPaddingX,
-			PaddingY:          DefaultPaddingY,
-			MaxWidth:          0,
-			Density:           DensityNormal,
-			DebugScrollSync:   false,
+			Font:         bodyFont(),
+			ImageDisplay: ImageFitWidth,
+			LinkOpen:     LinkInApp,
+			SyncScroll:   true,
+			SyncMode:     SyncRatio,
+			PaddingX:     DefaultPaddingX,
+			PaddingY:     DefaultPaddingY,
+			MaxWidth:     0,
+			Density:      DensityNormal,
 		},
 		Highlight: HighlightConfig{Theme: HighlightXink},
 		Export: ExportConfig{
@@ -397,9 +391,6 @@ func (b *BasicConfig) fillMissing(d BasicConfig) {
 	if b.Language == "" {
 		b.Language = d.Language
 	}
-	if b.IconSize == 0 {
-		b.IconSize = d.IconSize
-	}
 	b.TreeFont.fillMissing(d.TreeFont)
 }
 
@@ -447,9 +438,6 @@ func (p *PreviewConfig) fillMissing(d PreviewConfig) {
 	p.Font.fillMissing(d.Font)
 	if p.ImageDisplay == "" {
 		p.ImageDisplay = d.ImageDisplay
-	}
-	if p.ImageWidthPercent == 0 {
-		p.ImageWidthPercent = d.ImageWidthPercent
 	}
 	if p.LinkOpen == "" {
 		p.LinkOpen = d.LinkOpen
@@ -516,7 +504,6 @@ func (c *AppConfig) Sanitize() {
 		LanguageChinese) {
 		b.Language = LanguageSystem
 	}
-	b.IconSize = clampU32(b.IconSize, 12, 48)
 	b.TreeFont.sanitize(bodyFont())
 
 	e := &c.Editor
@@ -537,7 +524,6 @@ func (c *AppConfig) Sanitize() {
 	if !oneOf(p.ImageDisplay, ImageFitWidth, ImageHidden) {
 		p.ImageDisplay = ImageFitWidth
 	}
-	p.ImageWidthPercent = clampU32(p.ImageWidthPercent, 20, 100)
 	if !oneOf(p.LinkOpen, LinkInApp, LinkExternal) {
 		p.LinkOpen = LinkInApp
 	}

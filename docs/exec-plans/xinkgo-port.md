@@ -205,8 +205,9 @@ Everything passed.
   skill / action 用名字。
 - **只给"真有人读"的字段做界面**：把 AI 配置全查了一遍，`Ollama.NumCtx`（全局那个，
   只有模型自己没设时才该起作用，而它从没被进请求体）、`ApiKeySource`、`ContextLimit`、
-  `LastCheckedMs`、`MemoryEnabled`、`AutoApply` 六个**运行期无人读取**或一个也不发，
-  所以一个都不补——给一个不生效的值做旋钮，是骗人。补的八个都是
+  `LastCheckedMs`、`MemoryEnabled`、`AutoApply` 等字段**运行期无人读取**或一个也不发，
+  所以一个都不补——给一个不生效的值做旋钮，是骗人；这些字段后来也随清理删掉了。
+  补的八个都是
   `internal/ai` 或 `internal/view` 里真有读取点的。
 - **窗口的两端就是设置的两端**：每个 `NumberInput` 的 lo/hi 抄 `AiConfig.Sanitize`
   的夹取范围（5–600、1000–200000…），免得窗口给出设置随后又拒绝的数。

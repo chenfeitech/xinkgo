@@ -642,15 +642,14 @@ func (st *settings) addOllamaModel(m ai.OllamaModel) {
 		return
 	}
 	entry := config.ModelEntry{
-		ID:            m.Name,
-		Source:        config.ModelSourceOllama,
-		Kind:          config.ModelOllama,
-		Label:         m.Name,
-		Enabled:       true,
-		Params:        config.DefaultModelParams(),
-		Capabilities:  append([]string(nil), m.Capabilities...),
-		ToolsEnabled:  holds(m.Capabilities, ai.CapTools),
-		LastCheckedMs: uint64(time.Now().UnixMilli()),
+		ID:           m.Name,
+		Source:       config.ModelSourceOllama,
+		Kind:         config.ModelOllama,
+		Label:        m.Name,
+		Enabled:      true,
+		Params:       config.DefaultModelParams(),
+		Capabilities: append([]string(nil), m.Capabilities...),
+		ToolsEnabled: holds(m.Capabilities, ai.CapTools),
 	}
 	if m.ContextLimit > 0 {
 		limit := m.ContextLimit
@@ -815,7 +814,6 @@ func (s *appState) tryModel(id string) {
 				}
 				m := &s.draft.cfg.Ai.Models[i]
 				m.ToolsEnabled = got.Tools
-				m.LastCheckedMs = uint64(time.Now().UnixMilli())
 				if !m.CapabilitiesPinned {
 					m.Capabilities = ai.Measured(got,
 						ai.Effective(*m))

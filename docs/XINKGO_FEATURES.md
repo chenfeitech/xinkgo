@@ -68,14 +68,12 @@
 | 本地图片内联 | ✅ | `internal/view/preview.go:231` `markdownOptions` | `FileImages` 按目录解析，非 data URL |
 | 图片缓存 | ➖ | 框架内 | 无自研指纹缓存，无 5MB 上限 |
 | 图片显示方式（适应宽度 / 隐藏） | ✅ | 同上（`ImageDisplay`） | |
-| **图片宽度百分比 20–100** | ❌ | `internal/config/config.go` 有字段 | 设置里有滑块，但 preview 无读取点 → 不生效 |
 | **图片点击放大** | ❌ | — | 未做 |
 | 预览向左伸展（盖住编辑区） | ✅ | `internal/view/preview.go` `spreadButton` | 预览面板左上角按钮；不落盘，编辑区宽度保留，再点还原；伸展后正文与侧栏按钮之间另留一段 |
 | 代码块语法高亮（编辑区与预览同源） | ✅ | `internal/highlight/highlight.go` `EditorTheme`、`internal/view/apply.go` | |
 | 高亮主题 3 套 | ✅ | `internal/highlight/highlight.go` `Presets` | |
 | 滚动同步（双向，三档） | ✅ | `internal/view/scroll.go:56` `followScroll`、`internal/view/scroll.go:56` `BlockSpans` | 方向锁 + 回显吸收 |
 | 预览区留白（左右 / 上下，可配置） | ✅ | `internal/view/geom/geom.go` `PreviewPadX`、`PreviewPadY` | 默认 26 / 12，范围 4–64 |
-| **滚动同步调试数字** | ❌ | `config.go:104` `DebugScrollSync` 有字段 | 无读取点 |
 | 版面密度 / 最大宽度 | ✅ | `internal/view/apply.go:83` `spacing`、`previewWidth:91` | |
 | 链接点击行为 | ✅ | `internal/view/preview.go:274` `openLink`、`internal/view/preview.go:274` | 库内打开笔记；外部链接按设置走系统浏览器或应用内窗口 |
 | **畸形 Markdown 防御性预处理** | ➖ | — | 由框架解析器承担，未自研 |
@@ -179,7 +177,6 @@
 | 布局持久化（版本不符重建） | ✅ | `internal/state/state.go` `SaveLayout` | |
 | 主题（跟随系统 / 浅 / 深） | ✅ | `internal/app/app.go` `WhenReady` → `mygo.Theme.SetSource` | |
 | 目录树 / 编辑区 / 预览区字体 | ⚠️ | `internal/app/settings_editor.go:12` `editorSettings` 等 | 只可设**字号与行高**；字族、字重无 UI（配置有字段） |
-| **目录树图标尺寸（12–48px）** | ❌ | `config.go:68` `IconSize` 有字段 | 无读取点，视图用固定 14px |
 | 面板显隐（树 / 预览） | ✅ | `internal/app/settings.go:363` `window` | xink 没有的额外项 |
 | 编辑区向右伸展（盖住预览） | ✅ | `internal/view/bars.go` `widenButton` | 标签栏末端按钮；不落盘，预览宽度保留，再点还原；伸展动画 180ms（系统「减弱动态效果」时为 0）|
 | 预览向左伸展（盖住编辑区） | ✅ | `internal/view/preview.go` `spreadButton` | 预览面板左上角按钮；不落盘，编辑区宽度保留，再点还原；伸展后正文与侧栏按钮之间另留一段 |
@@ -233,11 +230,8 @@
 
 **A. 有配置/有入口但没接上（改一处即见效）**
 
-1. 图片宽度百分比不生效（`Preview.ImageWidthPercent` 无读取点）。
-2. 目录树图标尺寸不生效（`Basic.IconSize` 无读取点）。
-3. 滚动同步调试数字不生效（`Preview.DebugScrollSync` 无读取点）。
-4. 设置 ▸ 快捷键页缺失 —— 键位覆盖只能手改 `config.json`。
-5. 数据文件旋钮（缩进 / 上限）无 UI。
+1. 设置 ▸ 快捷键页缺失 —— 键位覆盖只能手改 `config.json`。
+2. 数据文件旋钮（缩进 / 上限）无 UI。
 
 **B. 功能缺口（需新写代码）**
 

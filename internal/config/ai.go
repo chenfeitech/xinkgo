@@ -134,7 +134,6 @@ type AiConfig struct {
 	Agentic         bool         `json:"agentic"`
 	MaxToolChars    uint64       `json:"max_tool_chars"`
 	OutputLanguage  string       `json:"output_language"`
-	AutoApply       bool         `json:"auto_apply"`
 	// Permission is what an answer may do to a note besides being
 	// copied. "read" keeps the AI read-only; "append" allows the reply
 	// actions to add words to a note. A revision of a note still goes
@@ -142,7 +141,6 @@ type AiConfig struct {
 	Permission           string        `json:"permission"`
 	SkillsEnabled        bool          `json:"skills_enabled"`
 	DisabledSkills       []string      `json:"disabled_skills"`
-	MemoryEnabled        bool          `json:"memory_enabled"`
 	Actions              []AiAction    `json:"actions"`
 	Route                AiRouteConfig `json:"route"`
 	FallbackModel        string        `json:"fallback_model"`
@@ -160,10 +158,6 @@ type AiProvider struct {
 	ApiKeySource string `json:"api_key_source"`
 	PlainKey     string `json:"plain_key,omitempty"`
 	KeyRef       string `json:"key_ref,omitempty"`
-	// ShowInPicker is whether this source appears in the model picker.
-	// Its models may still be enabled when it is off.
-	ShowInPicker bool   `json:"show_in_picker"`
-	FetchedAt    uint64 `json:"fetched_at,omitempty"`
 }
 
 // OllamaConfig is the local Ollama server.
@@ -217,7 +211,6 @@ type ModelEntry struct {
 	CapabilitiesPinned bool          `json:"capabilities_pinned"`
 	ToolsEnabled       bool          `json:"tools_enabled"`
 	Enabled            bool          `json:"enabled"`
-	LastCheckedMs      uint64        `json:"last_checked_ms"`
 }
 
 // FromOllama is whether it was found on the machine by asking the local
@@ -377,11 +370,9 @@ func DefaultAi() AiConfig {
 		Agentic:              true,
 		MaxToolChars:         4_000,
 		OutputLanguage:       OutputAuto,
-		AutoApply:            false,
 		Permission:           PermissionRead,
 		SkillsEnabled:        true,
 		DisabledSkills:       []string{},
-		MemoryEnabled:        false,
 		Actions:              DefaultActions(),
 		Retry:                AiRetryConfig{MaxAttempts: 3, BackoffMs: 500},
 		FirstByteTimeoutSecs: 30,
@@ -504,8 +495,6 @@ func (a *AiConfig) Sanitize() {
 	if !oneOf(a.Permission, PermissionRead, PermissionAppend) {
 		a.Permission = PermissionRead
 	}
-	// Auto-applying an AI's edit without showing it is never on.
-	a.AutoApply = false
 	a.Ollama.NumCtx = clampU32(a.Ollama.NumCtx, 512, 1_048_576)
 
 	models := a.Models[:0:0]

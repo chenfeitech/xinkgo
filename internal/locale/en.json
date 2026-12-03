@@ -154,8 +154,6 @@
   "settingSyncModeNote": "By how far down the note is, by the heading at the top, or once the typing stops",
   "settingImages": "Images",
   "settingImagesNote": "Shown as wide as the text runs, or not at all",
-  "settingImageWidth": "Image width (%)",
-  "settingImageWidthNote": "How much of the text's width an image is given",
   "settingLinkOpen": "Open links",
   "settingLinkOpenNote": "In the app, or in the browser",
   "settingMaxWidth": "Widest the text runs",

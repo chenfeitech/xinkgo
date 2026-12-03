@@ -1294,26 +1294,6 @@ func (msgs Messages) SettingImagesNote() string {
 	return Catalog.Format(msgs.locale, "settingImagesNote", nil)
 }
 
-// SettingImageWidth says "Image width (%)"
-// in the language the app shows.
-func SettingImageWidth() string { return In(i18n.Locale()).SettingImageWidth() }
-
-// SettingImageWidth says "Image width (%)"
-// in the language of msgs.
-func (msgs Messages) SettingImageWidth() string {
-	return Catalog.Format(msgs.locale, "settingImageWidth", nil)
-}
-
-// SettingImageWidthNote says "How much of the text's width an image is given"
-// in the language the app shows.
-func SettingImageWidthNote() string { return In(i18n.Locale()).SettingImageWidthNote() }
-
-// SettingImageWidthNote says "How much of the text's width an image is given"
-// in the language of msgs.
-func (msgs Messages) SettingImageWidthNote() string {
-	return Catalog.Format(msgs.locale, "settingImageWidthNote", nil)
-}
-
 // SettingLinkOpen says "Open links"
 // in the language the app shows.
 func SettingLinkOpen() string { return In(i18n.Locale()).SettingLinkOpen() }

@@ -94,7 +94,6 @@ func (a *AiConfig) migrateProviders() {
 					ID: id, Name: providerNameOf(m.BaseURL),
 					BaseURL: m.BaseURL, ApiKeySource: m.ApiKeySource,
 					PlainKey: m.PlainKey, KeyRef: m.KeyRef,
-					ShowInPicker: true,
 				})
 				p = &a.Providers[len(a.Providers)-1]
 				byAddress[m.BaseURL] = p

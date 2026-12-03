@@ -59,7 +59,7 @@ inline-edit,cli-backend,native-agent-backend}.ts` 以及 `docs/research/` 下的
 | 一个选择器管所有来源 | 模型 chip 打开非模态 popover：顶部搜索、左侧来源 rail（全部 / 最近 / 各 Agent / 各服务商）、列表按来源分组；选模型即选来源，没有「先连哪个」这一步 | 我们现在是 `ui.Select` 原生下拉，只有已启用模型的平铺 ID |
 | 配置一次，多处复用 | 服务商预设网格（海外 / 国内 / 聚合 / 本地与自定义）；添加时只问一个字段（key），随后拉模型列表；逐模型开关 / 设为默认 / 手动 ID / 参数覆盖 | 正是我们缺的 `Provider` 层 |
 | 上下文是一等公民 | `<active_note path>` / `<editor_selection path lines>` 统一格式；选区是可移除的 composer chip，焦点在侧栏时用 CSS Custom Highlight 保持选区可见；`@` 引用库内文件/文件夹，可附网页与图片 | 我们 `aiBrief` 已把当前笔记塞进 system prompt，但没有 chip、没有可移除、没有引用 |
-| 安全写入 | 权限三档（只读默认 / 当前库可写 / 桌面完全访问）；按轮变更追踪（before-content 四级回退）；撤销前预检文件是否还是 Agent 离开时的样子；新建文件进回收站 | 我们是只读工具 + `AutoApply=false` + 按文件名快照；更保守，但缺「按轮」与「预检撤销」 |
+| 安全写入 | 权限三档（只读默认 / 当前库可写 / 桌面完全访问）；按轮变更追踪（before-content 四级回退）；撤销前预检文件是否还是 Agent 离开时的样子；新建文件进回收站 | 我们是只读工具 + 结果一律进评审 + 按文件名快照；更保守，但缺「按轮」与「预检撤销」 |
 | 如实呈现工作过程 | 时间线按发生顺序穿插文字 / 已运行 / 已编辑 / 已搜索 / 计划清单；完成后折叠成「已处理 · 用时」，只留最终回答；失败行标红不强制展开 | 我们 `ai.Event` 已有 `Called`/`Found`/`Thinking`/`Usage`，但 `aiTalk` 只显示小字工具行，没有时间线与折叠 |
 | 让用户中途做决定 | 问题卡：Codex `requestUserInput` / ACP form elicitation / API 的 `ask_user` 工具，统一成带选项的卡片，字母键选择、可自填、可跳过 | 我们没有「模型向用户提问」这条回路 |
 | Prompt 是资产不是字符串 | 场景化内置 Prompt、blanks（`{{名称}}` / `{argument}`）、用户 Prompt 以 Markdown 文件存在库里、可固定任意多条、每条也是命令面板命令 | 我们有 `AiAction`（触发词 + prompt + scope + apply）与 `quickStrip`，但无 blanks / 场景 / 文件化 / 分类搜索 |
@@ -118,7 +118,7 @@ macOS P0 → Windows P1 → Linux P2。外部 CLI Agent 会同时踩中「外部
 | 问题卡 | `ask_user` 工具 / Codex requestUserInput / ACP elicitation → 选项卡片，字母键、自填、跳过、可脱敏 | 无「模型向用户提问」回路 | **P2**：新增工具 + `ai.Event` 类型 + `ui.Modal` 卡片 |
 | 工作过程时间线 | 文字 / 已运行 / 已编辑 / 已搜索 / 计划清单按序穿插，完成时折叠「已处理 · 用时」 | `aiTalk` 有 thinking 弱化小字与工具调用小字（`Called`/`Found`），无计划、无折叠、无耗时汇总 | **P2**：复用现有事件，只改呈现 |
 | 按轮变更与撤销 | `TurnChangeTracker` 每轮追踪，四级回退取 before-content；`planRollback` 把文件分成 safe / conflict / untracked，撤销前预检 | `internal/snapshot` 按**文件名**存旧版本（已知缺口：同名两篇不猜、换库找不到），`ai.Verify` 改后只提示不阻断 | **P2**：改成按路径 + 按轮，撤销预检；这是已登记缺口的根治 |
-| 权限档 | 只读（默认）/ 当前库可写 / 桌面完全访问；写入需显式选择，删除进回收站 | 工具集**全只读**，`AutoApply=false`，写回必须经 `review` + `snapshot`；没有显式档位 | **P2**：只读 / 当前库可写两档即可；**不做完全访问**（§9） |
+| 权限档 | 只读（默认）/ 当前库可写 / 桌面完全访问；写入需显式选择，删除进回收站 | 工具集**全只读**，写回必须经 `review` + `snapshot`；没有显式档位 | **P2**：只读 / 当前库可写两档即可；**不做完全访问**（§9） |
 | Prompt 库 | 场景 / 精选 / 用户三组，`{{blank}}` 表单、pinned strip、每条是 Markdown 文件、每条也是命令面板命令、分类搜索 | `AiAction`（6 内置 + 增删改 UI 已在 `settings_quick.go`）、`quickStrip` 上限 8、slash 后能加额外指令（`askingMore`） | **P1**：把 `AiAction` 升级为 Prompt 条目（blanks / 场景 / pinned / 文件化 / 分类），不另起数据模型 |
 | 首屏场景化 | 按选区 → 阅读上下文 → 今日日记 → 当前笔记 → 库，决定标题与四条建议；无模型源只给「连接模型」 | 空白对话条只有输入框与快捷词 | **P1**：低成本，且能与我们已实现的 Daily notes 联动 |
 | 回复落地 | 复制、追加到今日日记、追加到指定笔记 | 只有评审 → 写回当前笔记 | **P1**：复用 `ensureNote` 与 Daily notes 的今日笔记路径 |
