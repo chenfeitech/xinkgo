@@ -149,20 +149,56 @@ func (w *Workspace) quickWords(query string) []config.AiAction {
 			}
 		}
 	}
+	// A tag names a group, not one word: every enabled word carrying
+	// it is found by the letters typed after the slash.
+	for _, r := range fuzzy.Search(actionTagsOf(w.Actions), query,
+		quickLimit) {
+		for i := range w.Actions {
+			one := &w.Actions[i]
+			if !hasFold(one.Tags, r.Text) || seen[one.ID] {
+				continue
+			}
+			seen[one.ID] = true
+			out = append(out, *one)
+			if len(out) == quickLimit {
+				return out
+			}
+		}
+	}
 	return out
 }
 
-// actionByWord is the action run by that word, or called by that name,
-// when there is one.
+// actionTagsOf is every tag of every word: what is typed after a slash
+// may find a whole group of words by the tag they share.
+func actionTagsOf(list []config.AiAction) []string {
+	out := make([]string, 0, len(list))
+	for _, one := range list {
+		out = append(out, one.Tags...)
+	}
+	return out
+}
+
+// actionByWord is the action run by that word, called by that name, or
+// one of whose tags it is, when there is one.
 func (w *Workspace) actionByWord(word string) *config.AiAction {
 	for i := range w.Actions {
 		one := &w.Actions[i]
 		if strings.EqualFold(one.Word(), word) ||
-			strings.EqualFold(one.Name, word) {
+			strings.EqualFold(one.Name, word) ||
+			hasFold(one.Tags, word) {
 			return one
 		}
 	}
 	return nil
+}
+
+func hasFold(list []string, want string) bool {
+	for _, one := range list {
+		if strings.EqualFold(one, want) {
+			return true
+		}
+	}
+	return false
 }
 
 // askingMore is a quick word asked with more than it says: what was

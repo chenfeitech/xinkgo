@@ -129,7 +129,7 @@
 |---|---|---|---|
 | 对话条 `Cmd+Shift+A` | ✅ | `internal/view/ai_bar.go:134` `aiBar` | 按笔记归属 |
 | 会话持久化（30 会话 / 200 块） | ✅ | `internal/state/ai_sessions.go`、`internal/view/ai_bar.go` | |
-| 快捷动作（内置 6 项 + 命令面板入口） | ✅ | `internal/view/ai_ask.go` `runAction`、`internal/app/settings_quick.go` `aiQuickWords` | 整篇 + 选区；设置 ▸ AI ▸ 动作与提示词里可增删改、恢复内置项 |
+| 快捷动作（内置 6 项 + 命令面板入口） | ✅ | `internal/view/ai_ask.go` `runAction`、`internal/app/settings_ai_presets.go` `aiPresetPrompts` | 整篇 + 选区；设置 ▸ AI ▸ 动作与提示词和快捷词是唯一的配置入口：`AiAction` 的 ID、名称、触发词、提示词、启用、固定、标签、分类、场景、作用域、结果用法、指定模型全部可配，可增删改、复制、排序、恢复内置项；标签可在快捷条 `/` 搜索与命令面板里查找整组 |
 | **提示词变量** | ✅ | `internal/view/ai_vars.go` `expandActionPrompt`、`internal/templating/expand.go` | `{{title}}` / `{{note}}` / `{{selection}}` / `{{known_tags}}` / `{{date}}` / `{{time}}` / `{{date:格式}}`；未知变量原样保留 |
 | 结果落法 | ⚠️ | `internal/view/review.go` / `:60` | 一律走评审 diff；`Apply=insert/replace` 自动落盘未实现（已决策） |
 | 修订评审（逐块接受/拒绝） | ✅ | `internal/view/review.go:101` `reviewPane` | 整篇与选区两种 |
@@ -141,7 +141,7 @@
 | 上下文裁剪 | ✅ | `internal/view/ai_vars.go` `contextMaxChars` | 全局 `MaxContextChars` 与模型 `ContextLimit` 取较小值（token 按 2 字符保守折算） |
 | 密钥管理 | ✅ | `internal/ai/ai.go` `keyOf`、`internal/secret/` | 明文 / 环境变量 / Keychain 三来源，`KeyRef` 稳定命名 |
 | 生成用量显示 | ✅ | `internal/view/ai_talk.go` `aiSaid`、`internal/ai/event.go` `Usage` | 回答尾部显示输入 / 输出 token 与耗时，模型未上报则显示 `-` |
-| AI 设置分组 | ✅ | `internal/app/settings_ai.go` `ai` | 模型 / 提问 / 动作与提示词 / 工具与技能四组，稳定 ID 切语言不丢 |
+| AI 设置分组 | ✅ | `internal/app/settings_ai.go` `ai` | 模型 / 提问 / 动作与提示词和快捷词 / 工具与技能四组，稳定 ID 切语言不丢；动作与提示词和快捷词只保留一个入口 |
 | 连接测试（探针） | ✅ | `internal/ai/probe.go` `Try`、`internal/app/settings_ai.go` | |
 | 从 Ollama 拉模型列表 | ✅ | `internal/ai/discover.go` `OllamaModels`、`internal/app/settings_ai.go` | 设置 · AI 里点 Refresh：`/api/tags` 取名、`/api/show` 取能力；勾选用即入库 |
 | 其他模型：地址 / 密钥 / 列出端点模型 | ✅ | `internal/app/settings_ai.go:267` `aiOtherModel`、`internal/app/settings_ai.go:267` `OpenAIModels` | 密钥可明文或环境变量；OpenAI 兼容端点可 `GET /models` 选取模型名 |

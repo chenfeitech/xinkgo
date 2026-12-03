@@ -263,30 +263,52 @@ func (w *Workspace) actionItems() []paletteItem {
 		return nil
 	}
 	names := make([]string, 0, len(w.Actions))
+	tags := make([]string, 0, len(w.Actions))
 	for _, one := range w.Actions {
 		names = append(names, one.Name)
+		tags = append(tags, one.Tags...)
 	}
 	found := fuzzy.Search(names, w.paletteQuery, actionPaletteLimit)
 	items := make([]paletteItem, 0, len(found))
+	seen := map[string]bool{}
 	for _, r := range found {
 		one := actionNamed(w.Actions, r.Text)
-		if one == nil {
+		if one == nil || seen[one.ID] {
 			continue
 		}
+		seen[one.ID] = true
 		items = append(items, paletteItem{
-			Name:      actionPrefix() + r.Text,
+			Name:      actionPrefix() + one.Name,
 			Title:     one.Prompt,
 			Positions: shifted(r.Positions, len(actionPrefix())),
 			Action:    one,
 		})
 	}
+	// A tag names a group: every word carrying it is offered by the
+	// same letters, not just the first one a name search found.
+	for _, r := range fuzzy.Search(tags, w.paletteQuery,
+		actionPaletteLimit) {
+		for i := range w.Actions {
+			one := &w.Actions[i]
+			if !hasFold(one.Tags, r.Text) || seen[one.ID] {
+				continue
+			}
+			seen[one.ID] = true
+			items = append(items, paletteItem{
+				Name:   actionPrefix() + one.Name,
+				Title:  one.Prompt,
+				Action: one,
+			})
+		}
+	}
 	return items
 }
 
-// actionNamed is the action of that name, when there is one.
+// actionNamed is the action called by that name, or one of whose tags
+// it is, when there is one.
 func actionNamed(list []config.AiAction, name string) *config.AiAction {
 	for i := range list {
-		if list[i].Name == name {
+		if list[i].Name == name || hasFold(list[i].Tags, name) {
 			return &list[i]
 		}
 	}

@@ -4136,6 +4136,16 @@ func (msgs Messages) AiSectionChat() string {
 	return Catalog.Format(msgs.locale, "aiSectionChat", nil)
 }
 
+// AiSectionPrompts says "Actions, prompts and quick words"
+// in the language the app shows.
+func AiSectionPrompts() string { return In(i18n.Locale()).AiSectionPrompts() }
+
+// AiSectionPrompts says "Actions, prompts and quick words"
+// in the language of msgs.
+func (msgs Messages) AiSectionPrompts() string {
+	return Catalog.Format(msgs.locale, "aiSectionPrompts", nil)
+}
+
 // AiSectionActions says "Actions and prompts"
 // in the language the app shows.
 func AiSectionActions() string { return In(i18n.Locale()).AiSectionActions() }
@@ -4154,6 +4164,146 @@ func AiSectionTools() string { return In(i18n.Locale()).AiSectionTools() }
 // in the language of msgs.
 func (msgs Messages) AiSectionTools() string {
 	return Catalog.Format(msgs.locale, "aiSectionTools", nil)
+}
+
+// AiPresetGroup says "Actions, prompts and quick words"
+// in the language the app shows.
+func AiPresetGroup() string { return In(i18n.Locale()).AiPresetGroup() }
+
+// AiPresetGroup says "Actions, prompts and quick words"
+// in the language of msgs.
+func (msgs Messages) AiPresetGroup() string {
+	return Catalog.Format(msgs.locale, "aiPresetGroup", nil)
+}
+
+// AiPresetGroupNote says "The words the app ships with for polishing, condensing, translating and the like, and the ones you wrote. They stand …"
+// in the language the app shows.
+func AiPresetGroupNote() string { return In(i18n.Locale()).AiPresetGroupNote() }
+
+// AiPresetGroupNote says "The words the app ships with for polishing, condensing, translating and the like, and the ones you wrote. They stand …"
+// in the language of msgs.
+func (msgs Messages) AiPresetGroupNote() string {
+	return Catalog.Format(msgs.locale, "aiPresetGroupNote", nil)
+}
+
+// AiPresetNone says "No actions or quick words yet. Write one, or put the built-in ones back."
+// in the language the app shows.
+func AiPresetNone() string { return In(i18n.Locale()).AiPresetNone() }
+
+// AiPresetNone says "No actions or quick words yet. Write one, or put the built-in ones back."
+// in the language of msgs.
+func (msgs Messages) AiPresetNone() string {
+	return Catalog.Format(msgs.locale, "aiPresetNone", nil)
+}
+
+// AiPresetAdd says "Add an action"
+// in the language the app shows.
+func AiPresetAdd() string { return In(i18n.Locale()).AiPresetAdd() }
+
+// AiPresetAdd says "Add an action"
+// in the language of msgs.
+func (msgs Messages) AiPresetAdd() string {
+	return Catalog.Format(msgs.locale, "aiPresetAdd", nil)
+}
+
+// AiPresetBuiltins says "Put the built-in ones back"
+// in the language the app shows.
+func AiPresetBuiltins() string { return In(i18n.Locale()).AiPresetBuiltins() }
+
+// AiPresetBuiltins says "Put the built-in ones back"
+// in the language of msgs.
+func (msgs Messages) AiPresetBuiltins() string {
+	return Catalog.Format(msgs.locale, "aiPresetBuiltins", nil)
+}
+
+// AiPresetEnabled says "Turned on"
+// in the language the app shows.
+func AiPresetEnabled() string { return In(i18n.Locale()).AiPresetEnabled() }
+
+// AiPresetEnabled says "Turned on"
+// in the language of msgs.
+func (msgs Messages) AiPresetEnabled() string {
+	return Catalog.Format(msgs.locale, "aiPresetEnabled", nil)
+}
+
+// AiPresetID says "ID"
+// in the language the app shows.
+func AiPresetID() string { return In(i18n.Locale()).AiPresetID() }
+
+// AiPresetID says "ID"
+// in the language of msgs.
+func (msgs Messages) AiPresetID() string {
+	return Catalog.Format(msgs.locale, "aiPresetID", nil)
+}
+
+// AiPresetIDNote says "Its stable name in the configuration; changing it keeps the word itself, but a blank one is given an ID back"
+// in the language the app shows.
+func AiPresetIDNote() string { return In(i18n.Locale()).AiPresetIDNote() }
+
+// AiPresetIDNote says "Its stable name in the configuration; changing it keeps the word itself, but a blank one is given an ID back"
+// in the language of msgs.
+func (msgs Messages) AiPresetIDNote() string {
+	return Catalog.Format(msgs.locale, "aiPresetIDNote", nil)
+}
+
+// AiPresetTags says "Tags"
+// in the language the app shows.
+func AiPresetTags() string { return In(i18n.Locale()).AiPresetTags() }
+
+// AiPresetTags says "Tags"
+// in the language of msgs.
+func (msgs Messages) AiPresetTags() string {
+	return Catalog.Format(msgs.locale, "aiPresetTags", nil)
+}
+
+// AiPresetTagsNote says "Labels for the library, separated by commas. Press Enter to take them in"
+// in the language the app shows.
+func AiPresetTagsNote() string { return In(i18n.Locale()).AiPresetTagsNote() }
+
+// AiPresetTagsNote says "Labels for the library, separated by commas. Press Enter to take them in"
+// in the language of msgs.
+func (msgs Messages) AiPresetTagsNote() string {
+	return Catalog.Format(msgs.locale, "aiPresetTagsNote", nil)
+}
+
+// AiPresetTagsPlaceholder says "writing, note"
+// in the language the app shows.
+func AiPresetTagsPlaceholder() string { return In(i18n.Locale()).AiPresetTagsPlaceholder() }
+
+// AiPresetTagsPlaceholder says "writing, note"
+// in the language of msgs.
+func (msgs Messages) AiPresetTagsPlaceholder() string {
+	return Catalog.Format(msgs.locale, "aiPresetTagsPlaceholder", nil)
+}
+
+// AiPresetClone says "Clone"
+// in the language the app shows.
+func AiPresetClone() string { return In(i18n.Locale()).AiPresetClone() }
+
+// AiPresetClone says "Clone"
+// in the language of msgs.
+func (msgs Messages) AiPresetClone() string {
+	return Catalog.Format(msgs.locale, "aiPresetClone", nil)
+}
+
+// AiPresetCloneNote says "The same action under another name"
+// in the language the app shows.
+func AiPresetCloneNote() string { return In(i18n.Locale()).AiPresetCloneNote() }
+
+// AiPresetCloneNote says "The same action under another name"
+// in the language of msgs.
+func (msgs Messages) AiPresetCloneNote() string {
+	return Catalog.Format(msgs.locale, "aiPresetCloneNote", nil)
+}
+
+// AiPresetCount says "{on} of {count} ready"
+// in the language the app shows.
+func AiPresetCount(on string, count string) string { return In(i18n.Locale()).AiPresetCount(on, count) }
+
+// AiPresetCount says "{on} of {count} ready"
+// in the language of msgs.
+func (msgs Messages) AiPresetCount(on string, count string) string {
+	return Catalog.Format(msgs.locale, "aiPresetCount", map[string]any{"on": on, "count": count})
 }
 
 // AiUsage says "{in} in · {out} out · {ms} ms"
@@ -4648,36 +4798,6 @@ func (msgs Messages) AiModelsAdd() string {
 	return Catalog.Format(msgs.locale, "aiModelsAdd", nil)
 }
 
-// AiQuickGroup says "Quick words"
-// in the language the app shows.
-func AiQuickGroup() string { return In(i18n.Locale()).AiQuickGroup() }
-
-// AiQuickGroup says "Quick words"
-// in the language of msgs.
-func (msgs Messages) AiQuickGroup() string {
-	return Catalog.Format(msgs.locale, "aiQuickGroup", nil)
-}
-
-// AiQuickGroupNote says "A word stands for something you ask a model to do to a note often. They stand in a row above the place to ask: press …"
-// in the language the app shows.
-func AiQuickGroupNote() string { return In(i18n.Locale()).AiQuickGroupNote() }
-
-// AiQuickGroupNote says "A word stands for something you ask a model to do to a note often. They stand in a row above the place to ask: press …"
-// in the language of msgs.
-func (msgs Messages) AiQuickGroupNote() string {
-	return Catalog.Format(msgs.locale, "aiQuickGroupNote", nil)
-}
-
-// AiQuick says "Quick words"
-// in the language the app shows.
-func AiQuick() string { return In(i18n.Locale()).AiQuick() }
-
-// AiQuick says "Quick words"
-// in the language of msgs.
-func (msgs Messages) AiQuick() string {
-	return Catalog.Format(msgs.locale, "aiQuick", nil)
-}
-
 // AiQuickWord says "Word"
 // in the language the app shows.
 func AiQuickWord() string { return In(i18n.Locale()).AiQuickWord() }
@@ -4848,16 +4968,6 @@ func (msgs Messages) AiQuickModelDefault() string {
 	return Catalog.Format(msgs.locale, "aiQuickModelDefault", nil)
 }
 
-// AiQuickEnabled says "Turned on"
-// in the language the app shows.
-func AiQuickEnabled() string { return In(i18n.Locale()).AiQuickEnabled() }
-
-// AiQuickEnabled says "Turned on"
-// in the language of msgs.
-func (msgs Messages) AiQuickEnabled() string {
-	return Catalog.Format(msgs.locale, "aiQuickEnabled", nil)
-}
-
 // AiQuickOpen says "Open"
 // in the language the app shows.
 func AiQuickOpen() string { return In(i18n.Locale()).AiQuickOpen() }
@@ -4886,46 +4996,6 @@ func AiQuickForget() string { return In(i18n.Locale()).AiQuickForget() }
 // in the language of msgs.
 func (msgs Messages) AiQuickForget() string {
 	return Catalog.Format(msgs.locale, "aiQuickForget", nil)
-}
-
-// AiQuickAdd says "Add a word"
-// in the language the app shows.
-func AiQuickAdd() string { return In(i18n.Locale()).AiQuickAdd() }
-
-// AiQuickAdd says "Add a word"
-// in the language of msgs.
-func (msgs Messages) AiQuickAdd() string {
-	return Catalog.Format(msgs.locale, "aiQuickAdd", nil)
-}
-
-// AiQuickBuiltins says "Put the built-in ones back"
-// in the language the app shows.
-func AiQuickBuiltins() string { return In(i18n.Locale()).AiQuickBuiltins() }
-
-// AiQuickBuiltins says "Put the built-in ones back"
-// in the language of msgs.
-func (msgs Messages) AiQuickBuiltins() string {
-	return Catalog.Format(msgs.locale, "aiQuickBuiltins", nil)
-}
-
-// AiQuickNone says "No quick word yet"
-// in the language the app shows.
-func AiQuickNone() string { return In(i18n.Locale()).AiQuickNone() }
-
-// AiQuickNone says "No quick word yet"
-// in the language of msgs.
-func (msgs Messages) AiQuickNone() string {
-	return Catalog.Format(msgs.locale, "aiQuickNone", nil)
-}
-
-// AiQuickNothing says "no word of that name"
-// in the language the app shows.
-func AiQuickNothing() string { return In(i18n.Locale()).AiQuickNothing() }
-
-// AiQuickNothing says "no word of that name"
-// in the language of msgs.
-func (msgs Messages) AiQuickNothing() string {
-	return Catalog.Format(msgs.locale, "aiQuickNothing", nil)
 }
 
 // StatusQuickNoPrompt says "{name} has nothing to ask yet: write it in Settings ▸ AI"

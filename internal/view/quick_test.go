@@ -105,6 +105,24 @@ func TestQuickWords_whatWasTypedIsFoundInThem(t *testing.T) {
 	}
 }
 
+// TestQuickWords_aTagFindsItsWords checks that a tag written in the
+// settings is not only a label on the row: typing it after a slash
+// finds every word that carries it.
+func TestQuickWords_aTagFindsItsWords(t *testing.T) {
+	w := NewWorkspace(config.Default())
+	w.Actions = config.EnabledActions(config.DefaultActions())
+	got := w.quickWords("writing")
+	if len(got) != 2 {
+		t.Fatalf("%d words found for writing, want two: %v",
+			len(got), got)
+	}
+	for _, one := range got {
+		if one.ID != "polish" && one.ID != "condense" {
+			t.Errorf("the tag found %q", one.ID)
+		}
+	}
+}
+
 // TestQuickRun_aWordAsksWhatItSays checks that choosing a word asks the
 // model what the word says, and that what comes back is to be put before
 // the user as a revision, as any other answer to an action is.

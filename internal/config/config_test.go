@@ -580,10 +580,29 @@ func TestSanitize_aiDropsUnusableEntries(t *testing.T) {
 func TestSanitize_aiActionsDeduplicated(t *testing.T) {
 	cfg := load(t, `{"ai":{"actions":[
 		{"id":"a","name":"A","prompt":"p"},
-		{"id":"a","name":"A again","prompt":"p"},
-		{"id":"","name":"no id","prompt":"p"}]}}`)
+		{"id":"a","name":"A again","prompt":"p"}]}}`)
 	if len(cfg.Ai.Actions) != 1 || cfg.Ai.Actions[0].ID != "a" {
 		t.Errorf("actions %+v, want only one a", cfg.Ai.Actions)
+	}
+}
+
+// TestSanitize_aiActionWithoutAnIDIsGivenOne checks that clearing an ID
+// in the settings keeps the prompt and gives it a stable name of its
+// own, rather than dropping a word the user wrote.
+func TestSanitize_aiActionWithoutAnIDIsGivenOne(t *testing.T) {
+	cfg := load(t, `{"ai":{"actions":[
+		{"id":"","name":"My word","prompt":"p"},
+		{"id":"","name":"My word","prompt":"q"}]}}`)
+	if len(cfg.Ai.Actions) != 2 {
+		t.Fatalf("actions %+v, want two", cfg.Ai.Actions)
+	}
+	if cfg.Ai.Actions[0].ID == "" ||
+		cfg.Ai.Actions[0].ID == cfg.Ai.Actions[1].ID {
+		t.Errorf("ids = %q, %q, want two of their own",
+			cfg.Ai.Actions[0].ID, cfg.Ai.Actions[1].ID)
+	}
+	if cfg.Ai.Actions[1].Prompt != "q" {
+		t.Errorf("the second prompt was lost: %+v", cfg.Ai.Actions)
 	}
 }
 

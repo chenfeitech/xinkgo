@@ -1,6 +1,7 @@
 package config
 
 import (
+	"strconv"
 	"strings"
 	"unicode"
 )
@@ -27,6 +28,10 @@ const (
 	maxActionNameLen       = 32
 	maxActionPromptLen     = 2000
 	maxTriggerLen          = 24
+	maxActionTags          = 12
+	maxActionTagLen        = 24
+	maxActionCategoryLen   = 32
+	maxActionSceneLen      = 32
 	actionPolish           = "polish"
 	actionCondense         = "condense"
 	actionTranslate        = "translate"
@@ -254,6 +259,51 @@ func (m ModelEntry) Clone(id string) ModelEntry {
 	return out
 }
 
+// Clone is the same action under another name: nothing of the copy is
+// shared with the one it came from, so changing its tags or its model
+// does not change the original as well.
+func (a AiAction) Clone(id string) AiAction {
+	out := a
+	out.ID = id
+	if a.Tags != nil {
+		out.Tags = append([]string(nil), a.Tags...)
+	}
+	if a.Model != nil {
+		model := *a.Model
+		out.Model = &model
+	}
+	if a.Name == a.ID {
+		out.Name = id
+	}
+	return out
+}
+
+// ActionTags is the tags of a word as a line: one tag a piece, split on
+// a comma, with empty ones and repeats taken out. It is how the line in
+// the settings is read back into the list the configuration keeps.
+func ActionTags(line string) []string {
+	out := make([]string, 0, maxActionTags)
+	seen := map[string]bool{}
+	for _, one := range strings.Split(line, ",") {
+		tag := strings.TrimSpace(one)
+		if tag == "" || seen[tag] || len(out) == maxActionTags {
+			continue
+		}
+		if len([]rune(tag)) > maxActionTagLen {
+			tag = string([]rune(tag)[:maxActionTagLen])
+		}
+		seen[tag] = true
+		out = append(out, tag)
+	}
+	return out
+}
+
+// ActionTagsLine is the tags of a word as the line the settings shows:
+// one tag a piece, joined by a comma.
+func ActionTagsLine(tags []string) string {
+	return strings.Join(tags, ", ")
+}
+
 // AiModelParams is what a request to a model asks for.
 type AiModelParams struct {
 	NumCtx      *uint32 `json:"num_ctx,omitempty"`
@@ -290,11 +340,16 @@ type AiAction struct {
 	Apply   string  `json:"apply"`
 	Enable  bool    `json:"enabled"`
 	Model   *string `json:"model,omitempty"`
+	// ID is stable, so a word can be renamed without losing its place
+	// in the library. Tags, Category and Scene are what the picker and
+	// the first screen group the words by; they are all written here,
+	// and every one of them may be changed in the settings.
 	// Pinned keeps a prompt at the front of the quick strip; Category
 	// and Scene group prompts in the library and on the first screen.
-	Pinned   bool   `json:"pinned,omitempty"`
-	Category string `json:"category,omitempty"`
-	Scene    string `json:"scene,omitempty"`
+	Pinned   bool     `json:"pinned,omitempty"`
+	Category string   `json:"category,omitempty"`
+	Scene    string   `json:"scene,omitempty"`
+	Tags     []string `json:"tags,omitempty"`
 }
 
 // Word is what the user types to run it: the trigger they gave it, and
@@ -339,18 +394,22 @@ func DefaultActions() []AiAction {
 		id     string
 		name   string
 		prompt string
+		tags   []string
 	}{
 		{actionPolish, "Polish", "Polish the writing: fix grammar and " +
-			"awkward phrasing, keep the meaning and the voice."},
+			"awkward phrasing, keep the meaning and the voice.",
+			[]string{"writing"}},
 		{actionCondense, "Condense", "Condense this: say the same in " +
-			"fewer words, keep every fact."},
+			"fewer words, keep every fact.", []string{"writing"}},
 		{actionTranslate, "Translate", "Translate this into English, " +
-			"keeping the structure and the formatting."},
+			"keeping the structure and the formatting.",
+			[]string{"language"}},
 		{actionRetitle, "Retitle", "Suggest a short title for this note, " +
-			"and only the title."},
-		{actionSummarize, "Summarize", "Summarize this in a few lines."},
+			"and only the title.", []string{"note"}},
+		{actionSummarize, "Summarize", "Summarize this in a few lines.",
+			[]string{"note"}},
 		{actionTag, "Tag", "Suggest tags for this note, as a list of " +
-			"#tags."},
+			"#tags.", []string{"note", "tags"}},
 	}
 	actions := make([]AiAction, 0, len(builtin))
 	for _, b := range builtin {
@@ -361,6 +420,7 @@ func DefaultActions() []AiAction {
 			Scope:  ActionScopeSelection,
 			Apply:  ActionApplyReplace,
 			Enable: true,
+			Tags:   b.tags,
 		})
 	}
 	return actions
@@ -582,16 +642,33 @@ func (a *AiConfig) sanitizeActions() {
 	for i := range a.Actions {
 		act := a.Actions[i]
 		act.ID = strings.TrimSpace(act.ID)
-		if act.ID == "" || seen[act.ID] {
+		if seen[act.ID] {
 			continue
+		}
+		if act.ID == "" {
+			// A word whose ID was cleared in the settings is still
+			// worth keeping: give it a stable name of its own rather
+			// than dropping the prompt the user wrote.
+			base := oneWord(act.Name)
+			if act.ID == "" {
+				base = "prompt"
+			}
+			act.ID = base
+			for n := 2; seen[act.ID] ||
+				actionIDTaken(a.Actions, i, act.ID); n++ {
+				act.ID = base + "-" + strconv.Itoa(n)
+			}
 		}
 		act.Name = truncate(strings.TrimSpace(act.Name), maxActionNameLen)
 		if act.Name == "" {
 			act.Name = act.ID
 		}
 		act.Prompt = truncate(strings.TrimSpace(act.Prompt), maxActionPromptLen)
-		act.Category = truncate(strings.TrimSpace(act.Category), 32)
-		act.Scene = truncate(strings.TrimSpace(act.Scene), 32)
+		act.Category = truncate(strings.TrimSpace(act.Category),
+			maxActionCategoryLen)
+		act.Scene = truncate(strings.TrimSpace(act.Scene),
+			maxActionSceneLen)
+		act.Tags = ActionTags(ActionTagsLine(act.Tags))
 		act.Trigger = triggerOf(act, seenTriggers)
 		if !oneOf(act.Scope, ActionScopeSelection, ActionScopeWhole) {
 			act.Scope = ActionScopeSelection
@@ -624,6 +701,17 @@ func triggerOf(act AiAction, taken map[string]bool) string {
 		return word
 	}
 	return ""
+}
+
+// actionIDTaken is whether an ID is one another action before this one
+// already answers to.
+func actionIDTaken(list []AiAction, at int, id string) bool {
+	for i := 0; i < at && i < len(list); i++ {
+		if strings.TrimSpace(list[i].ID) == id {
+			return true
+		}
+	}
+	return false
 }
 
 // oneWord is a word made of what the user wrote: without the slash that

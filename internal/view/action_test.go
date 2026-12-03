@@ -77,6 +77,28 @@ func TestActionItems_theActionsAreOfferedByName(t *testing.T) {
 	}
 }
 
+// TestActionItems_aTagFindsItsWords checks the command palette too: a
+// tag written in the settings finds every word that carries it.
+func TestActionItems_aTagFindsItsWords(t *testing.T) {
+	w := NewWorkspace(config.Default())
+	w.Actions = config.EnabledActions(config.DefaultActions())
+	w.paletteQuery = "writing"
+	items := w.actionItems()
+	if len(items) != 2 {
+		t.Fatalf("items = %v, want the two writing words", items)
+	}
+	seen := map[string]bool{}
+	for _, one := range items {
+		if one.Action == nil {
+			t.Fatal("an item has no action")
+		}
+		seen[one.Action.ID] = true
+	}
+	if !seen["polish"] || !seen["condense"] {
+		t.Errorf("the tag found %v", seen)
+	}
+}
+
 // TestRunAction_whatTheActionSaysIsAsked checks the one thing an action
 // is for: the words it keeps are the words the model is asked.
 func TestRunAction_whatTheActionSaysIsAsked(t *testing.T) {

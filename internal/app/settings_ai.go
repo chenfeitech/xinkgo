@@ -63,14 +63,14 @@ func (st *settings) stateOf(id string) *modelState {
 // aiSections are the groups of the AI settings, in the order the
 // selector shows them. They are stable IDs: what the user sees is said
 // by aiSectionName, so a change of language keeps the choice.
-var aiSections = []string{"models", "chat", "actions", "tools"}
+var aiSections = []string{"models", "chat", "presets", "tools"}
 
 func aiSectionName(id string) string {
 	switch id {
 	case "chat":
 		return locale.AiSectionChat()
-	case "actions":
-		return locale.AiSectionActions()
+	case "presets":
+		return locale.AiSectionPrompts()
 	case "tools":
 		return locale.AiSectionTools()
 	default:
@@ -103,8 +103,8 @@ func (s *appState) ai(c *ui.Context) {
 	switch s.draft.aiSection {
 	case "chat":
 		s.aiAsking(c)
-	case "actions":
-		s.aiQuickWords(c)
+	case "presets":
+		s.aiPresetPrompts(c)
 	case "tools":
 		s.aiSkills(c)
 	default:
