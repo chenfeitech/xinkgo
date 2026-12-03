@@ -41,26 +41,6 @@ func TestKindOf(t *testing.T) {
 	}
 }
 
-// TestIsEditableText checks what the app opens in the editor.
-func TestIsEditableText(t *testing.T) {
-	editable := []string{"a.md", "a.txt", "a.json", "a.yml", "a.toml",
-		"main.go", "a.rs", "a.html", "a.js", "a.css", "a.scss",
-		"App.vue", "a.mjs", "Makefile", "Dockerfile", "LICENSE",
-		".env", ".gitignore", "a.csv"}
-	for _, path := range editable {
-		if !IsEditableText(path) {
-			t.Errorf("%q should be editable", path)
-		}
-	}
-	notEditable := []string{"a.png", "a.svg", "a.zip", "a.mp4",
-		"a.xlsx", "a.unknown"}
-	for _, path := range notEditable {
-		if IsEditableText(path) {
-			t.Errorf("%q should not be editable", path)
-		}
-	}
-}
-
 // TestIsImage checks the pictures the preview shows.
 func TestIsImage(t *testing.T) {
 	for _, path := range []string{"a.png", "a.jpeg", "a.webp", "a.svg",
@@ -145,27 +125,5 @@ func TestKindOf_aPdfIsAKindOfItsOwn(t *testing.T) {
 	}
 	if IsPDF("/vault/paper.png") {
 		t.Error("a picture was taken for a PDF")
-	}
-}
-
-// TestIsEditableText_whatTheEditorIsFor checks the line the window draws
-// between what it edits and what it only shows: a note, a text and the
-// files of data, and none of the pictures, the PDFs or the archives.
-func TestIsEditableText_whatTheEditorIsFor(t *testing.T) {
-	editable := []string{"a.md", "a.markdown", "a.txt", "a.log",
-		"a.json", "a.yaml", "a.toml", "a.go", "a.py", "a.html",
-		"a.js", "a.css", "a.scss", "a.vue", "a.mjs", "Makefile",
-		"Dockerfile", "LICENSE", ".env", ".gitignore", "a.csv"}
-	for _, name := range editable {
-		if !IsEditableText(name) {
-			t.Errorf("%v is not opened in the editor", name)
-		}
-	}
-	shown := []string{"a.png", "a.jpg", "a.svg", "a.pdf", "a.zip",
-		"a.mp4", "a.mp3", "a.xlsx", "a.wasm"}
-	for _, name := range shown {
-		if IsEditableText(name) {
-			t.Errorf("%v was opened in the editor", name)
-		}
 	}
 }

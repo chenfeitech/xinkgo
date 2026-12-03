@@ -51,15 +51,6 @@ var CorePlugins = []CorePlugin{
 		}},
 }
 
-// CoreIDs returns the IDs of every core plugin, in registry order.
-func CoreIDs() []string {
-	out := make([]string, 0, len(CorePlugins))
-	for _, one := range CorePlugins {
-		out = append(out, one.ID)
-	}
-	return out
-}
-
 // IsCore reports whether id names a built-in core plugin.
 func IsCore(id string) bool {
 	_, ok := CoreByID(id)

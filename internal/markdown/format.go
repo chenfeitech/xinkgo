@@ -225,14 +225,6 @@ func (f Format) Plan(text string, selStart, selEnd int) Plan {
 	}
 }
 
-// Apply is the note the plan leaves.
-func (p Plan) Apply(text string) string {
-	if p.Start > len(text) || p.End > len(text) {
-		return text
-	}
-	return text[:p.Start] + p.Text + text[p.End:]
-}
-
 // lineBreakBefore is "\n" when a caret before start is in the middle of a
 // line, and "" when it already stands at a line's beginning.
 func lineBreakBefore(text string, start int) string {

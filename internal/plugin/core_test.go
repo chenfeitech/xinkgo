@@ -10,9 +10,6 @@ func TestCorePlugins_haveUniqueStableIDs(t *testing.T) {
 		}
 		seen[one.ID] = true
 	}
-	if len(CoreIDs()) != len(CorePlugins) {
-		t.Fatal("CoreIDs does not cover the registry")
-	}
 }
 
 func TestCorePlugins_defaultsCoverEveryID(t *testing.T) {

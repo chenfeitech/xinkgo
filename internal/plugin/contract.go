@@ -68,16 +68,6 @@ type ContractResult struct {
 	Violations   []Violation  `json:"violations,omitempty"`
 }
 
-// HasViolation reports whether the verdict contains a given reason.
-func (r ContractResult) HasViolation(code string) bool {
-	for _, one := range r.Violations {
-		if one.Code == code {
-			return true
-		}
-	}
-	return false
-}
-
 // SupportedCapability reports whether a capability has a real Xinkgo
 // implementation behind it.
 func SupportedCapability(c Capability) bool {

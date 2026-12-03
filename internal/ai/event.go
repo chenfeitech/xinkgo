@@ -32,31 +32,6 @@ const (
 	EventFailed
 )
 
-// String is the kind, said plainly.
-func (k EventKind) String() string {
-	switch k {
-	case EventDelta:
-		return "delta"
-	case EventThinking:
-		return "thinking"
-	case EventToolCall:
-		return "tool call"
-	case EventToolResult:
-		return "tool result"
-	case EventUsage:
-		return "usage"
-	case EventQuestion:
-		return "question"
-	case EventTruncated:
-		return "truncated"
-	case EventDone:
-		return "done"
-	case EventFailed:
-		return "failed"
-	}
-	return "nothing"
-}
-
 // Event is one thing that happened in an answer. Which of the fields is
 // the one that holds it, the Kind says.
 type Event struct {

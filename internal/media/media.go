@@ -144,14 +144,6 @@ func IsPDF(path string) bool {
 	return strings.ToLower(filepath.Ext(path)) == ".pdf"
 }
 
-// IsEditableText reports whether the name alone says the app opens the
-// file in the editor. A name that says nothing is classified when the
-// file is opened, or by the tree when it filters what it shows.
-func IsEditableText(path string) bool {
-	info, _ := textfile.ByName(path)
-	return info.Text
-}
-
 // IsMarkdown reports whether the file is a note.
 func IsMarkdown(path string) bool {
 	ext := strings.ToLower(filepath.Ext(path))

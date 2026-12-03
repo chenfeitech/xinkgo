@@ -385,13 +385,6 @@ const (
 	errNoExtends = "extends a style that is not there: "
 )
 
-// Themes is every style the menu shows: the ones the app was made with,
-// and then the ones the user brought.
-func Themes(dir string) []Theme {
-	mine, _ := OfDir(dir)
-	return append(Builtin(), mine...)
-}
-
 // Get is the style an id names out of themes: one of them, or, for a name
 // that is none of theirs — a style the user has taken away — the first,
 // which is the one a first start has.

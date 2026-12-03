@@ -365,23 +365,6 @@ func TestFailure_aSlowAnswerIsATimeout(t *testing.T) {
 	}
 }
 
-func TestRetryable_whatIsWorthAskingTwice(t *testing.T) {
-	worth := []error{ErrRateLimit, ErrTimeout, ErrTruncated, Network("x")}
-	for _, err := range worth {
-		if !Retryable(err) {
-			t.Fatalf("%v: is worth asking again", err)
-		}
-	}
-	useless := []error{ErrAuth, ErrNoModel, Protocol("gibberish"),
-		NoSuchModel("qwen"), ErrCanceled}
-	for _, err := range useless {
-		if Retryable(err) {
-			t.Fatalf("%v: comes back the same however often it is asked",
-				err)
-		}
-	}
-}
-
 func TestArgumentsOf_everyShapeComesOutAsText(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{`{"a":1}`, `{"a":1}`},
@@ -393,12 +376,6 @@ func TestArgumentsOf_everyShapeComesOutAsText(t *testing.T) {
 		if got := argumentsOf([]byte(c.in)); got != c.want {
 			t.Fatalf("argumentsOf(%s) = %q, want %q", c.in, got, c.want)
 		}
-	}
-}
-
-func TestKinds_saidPlainly(t *testing.T) {
-	if EventDelta.String() != "delta" || EventDone.String() != "done" {
-		t.Fatalf("kinds = %v %v", EventDelta, EventDone)
 	}
 }
 

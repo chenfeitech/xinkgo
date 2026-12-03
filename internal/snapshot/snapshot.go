@@ -224,22 +224,6 @@ func Rotate(dir string, keep int) (int, error) {
 	return removed, nil
 }
 
-// Clear throws every snapshot away, and gives back how many there were.
-func Clear(dir string) (int, error) {
-	paths, ok := list(dir)
-	if !ok {
-		return 0, nil
-	}
-	removed := 0
-	for _, path := range paths {
-		if err := os.Remove(path); err != nil {
-			return removed, fmt.Errorf("remove %s: %w", path, err)
-		}
-		removed++
-	}
-	return removed, nil
-}
-
 // list is the snapshot files of the folder, and whether it could be read.
 func list(dir string) ([]string, bool) {
 	names, err := os.ReadDir(dir)

@@ -138,19 +138,6 @@ func (s Status) failed(model string) error {
 	return Protocol(s.Error())
 }
 
-// Retryable is whether asking again is worth the words. A key that is
-// wrong, or a model that does not exist, comes back the same however
-// often it is asked; a model that was busy, or slow, or that broke off
-// mid-sentence, may well answer whole the second time.
-func Retryable(err error) bool {
-	if errors.Is(err, ErrRateLimit) || errors.Is(err, ErrTimeout) ||
-		errors.Is(err, ErrTruncated) {
-		return true
-	}
-	var never unreachable
-	return errors.As(err, &never)
-}
-
 // failure is what went wrong, in words a person can act on, told which
 // model it was that failed so the sentence can name it.
 func failure(err error, model string) error {

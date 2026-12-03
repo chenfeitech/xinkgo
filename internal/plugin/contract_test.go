@@ -10,6 +10,15 @@ import (
 	"testing"
 )
 
+func hasCode(list []Violation, code string) bool {
+	for _, one := range list {
+		if one.Code == code {
+			return true
+		}
+	}
+	return false
+}
+
 func contractRepoRoot(t *testing.T) string {
 	t.Helper()
 	_, file, _, ok := runtime.Caller(0)
@@ -50,7 +59,7 @@ func TestValidateContract_acceptsBothHostModules(t *testing.T) {
 		if !got.OK {
 			t.Errorf("%s failed: %+v", name, got.Violations)
 		}
-		if got.HasViolation("externalImport") {
+		if hasCode(got.Violations, "externalImport") {
 			t.Errorf("%s was treated as an external import", name)
 		}
 	}
@@ -68,8 +77,8 @@ func TestValidateContract_stillRejectsUnknownModules(t *testing.T) {
 		Issues:  []Issue{{Code: "unknownImport", Arg: "left-pad"}}}
 	got := ValidateContract(r,
 		[]byte("module.exports=function(){}"))
-	if !got.HasViolation("externalImport") ||
-		!got.HasViolation("scanIssue:unknownImport") {
+	if !hasCode(got.Violations, "externalImport") ||
+		!hasCode(got.Violations, "scanIssue:unknownImport") {
 		t.Errorf("an unknown module slipped through: %+v", got.Violations)
 	}
 }
@@ -92,10 +101,10 @@ func TestValidateContract_rejectsEmptyMetadataAtC2(t *testing.T) {
 	if got.OK {
 		t.Fatal("a plugin depending on an empty metadata cache passed")
 	}
-	if !got.HasViolation("unsupportedCapability") {
+	if !hasCode(got.Violations, "unsupportedCapability") {
 		t.Errorf("missing unsupportedCapability: %+v", got.Violations)
 	}
-	if !got.HasViolation("stubAPI") {
+	if !hasCode(got.Violations, "stubAPI") {
 		t.Errorf("missing stubAPI: %+v", got.Violations)
 	}
 	found := false
@@ -127,7 +136,7 @@ func TestValidateContract_rejectsLevelEditorAndStubs(t *testing.T) {
 		"levelTooHigh", "externalImport", "scanIssue:stubImport",
 		"unsupportedCapability", "stubAPI",
 	} {
-		if !got.HasViolation(code) {
+		if !hasCode(got.Violations, code) {
 			t.Errorf("missing %s: %+v", code, got.Violations)
 		}
 	}
@@ -140,8 +149,8 @@ func TestValidateContract_rejectsHardScanFailures(t *testing.T) {
 	}
 	got := ValidateContract(r,
 		[]byte("export default class Broken {}"))
-	if !got.HasViolation("notSupported") ||
-		!got.HasViolation("scanIssue:esmSyntax") {
+	if !hasCode(got.Violations, "notSupported") ||
+		!hasCode(got.Violations, "scanIssue:esmSyntax") {
 		t.Errorf("hard scan failures were ignored: %+v", got.Violations)
 	}
 }
@@ -168,11 +177,11 @@ func TestValidateContract_rejectsStubUIWithSupportedCapabilities(t *testing.T) {
 	if got.OK {
 		t.Fatal("stub-only UI passed the contract")
 	}
-	if !got.HasViolation("stubAPI") {
+	if !hasCode(got.Violations, "stubAPI") {
 		t.Errorf("missing stubAPI: %+v", got.Violations)
 	}
-	if got.HasViolation("unsupportedCapability") ||
-		got.HasViolation("levelTooHigh") {
+	if hasCode(got.Violations, "unsupportedCapability") ||
+		hasCode(got.Violations, "levelTooHigh") {
 		t.Errorf("the report was clean; only stub APIs should fail: %+v",
 			got.Violations)
 	}

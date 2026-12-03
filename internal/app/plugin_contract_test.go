@@ -85,10 +85,20 @@ func TestScanContracts_marksAStubPlugin(t *testing.T) {
 	if contracts["stub-plugin"].OK {
 		t.Error("a plugin using an empty metadata cache passed")
 	}
-	if !contracts["stub-plugin"].HasViolation("stubAPI") {
+	if !pluginHasCode(contracts["stub-plugin"].Violations,
+		"stubAPI") {
 		t.Errorf("missing stubAPI: %+v",
 			contracts["stub-plugin"].Violations)
 	}
+}
+
+func pluginHasCode(list []plugin.Violation, code string) bool {
+	for _, one := range list {
+		if one.Code == code {
+			return true
+		}
+	}
+	return false
 }
 
 func TestEnable_refusesALibraryPluginThatFailedTheContract(t *testing.T) {

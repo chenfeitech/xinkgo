@@ -437,23 +437,6 @@ func TestItemState_aSkippedOneSaysWhy(t *testing.T) {
 	}
 }
 
-func TestProgress_whatAPersonReads(t *testing.T) {
-	one := New("t", AddTag, "AI", "")
-	one.Items = []TaskItem{
-		{Path: "a.md", State: ItemState{Kind: ItemDone},
-			Preview: []Edit{{Before: "", After: "#AI"}}},
-		{Path: "b.md", State: ItemState{Kind: ItemSkipped,
-			Reason: "already has #AI"}},
-	}
-	got := Progress(one)
-	for _, want := range []string{"Add a tag", "a.md", "Changed", "b.md",
-		"Skipped", "already has #AI", "#AI"} {
-		if !strings.Contains(got, want) {
-			t.Errorf("progress = %q, want %q in it", got, want)
-		}
-	}
-}
-
 func TestRewrite_theEndOfTheNoteIsKept(t *testing.T) {
 	// Whether a note ends with a newline is not a thing to change on
 	// the way past.

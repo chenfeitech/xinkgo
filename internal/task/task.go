@@ -19,8 +19,6 @@
 package task
 
 import (
-	"fmt"
-	"strconv"
 	"strings"
 	"time"
 
@@ -779,26 +777,4 @@ func Run(
 	}
 	t.UpdatedAt = time.Now().Unix()
 	return len(batch)
-}
-
-// Progress is the task as a person reads it: what it set out to do, and
-// what came of each note. It is written next to the task so that it can
-// be opened and read when something has gone wrong.
-func Progress(t Task) string {
-	out := strings.Builder{}
-	out.WriteString("# " + t.Title() + "\n\n")
-	done, skipped, failed := t.Stats()
-	out.WriteString(locale.TaskStats(t.Status.Label(),
-		strconv.Itoa(done), strconv.Itoa(skipped), strconv.Itoa(failed),
-		strconv.Itoa(t.Pending())) + "\n\n")
-	for i := range t.Items {
-		item := t.Items[i]
-		out.WriteString(fmt.Sprintf("- %s: %s\n", item.Path,
-			item.State.Label()))
-		for _, edit := range item.Preview {
-			out.WriteString(fmt.Sprintf("    - `%s` → `%s`\n",
-				edit.Before, edit.After))
-		}
-	}
-	return out.String()
 }

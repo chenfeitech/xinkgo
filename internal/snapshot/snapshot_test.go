@@ -135,32 +135,6 @@ func TestRotate_aFolderWithinItsLimitKeepsEverything(t *testing.T) {
 	}
 }
 
-// TestClear_everyOneGoesAndTheFolderStays checks that clearing empties
-// the folder without taking the folder with it.
-func TestClear_everyOneGoesAndTheFolderStays(t *testing.T) {
-	dir := filepath.Join(t.TempDir(), DirName)
-	if _, err := Write(dir, "a.md", "x"); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := Write(dir, "b.md", "x"); err != nil {
-		t.Fatal(err)
-	}
-	removed, err := Clear(dir)
-	if err != nil {
-		t.Fatalf("Clear: %v", err)
-	}
-	if removed != 2 {
-		t.Fatalf("removed = %d, want two", removed)
-	}
-	if _, err := os.Stat(dir); err != nil {
-		t.Fatalf("the folder is gone: %v", err)
-	}
-	// Clearing twice is not a failure.
-	if removed, err := Clear(dir); err != nil || removed != 0 {
-		t.Fatalf("removed = %d err = %v", removed, err)
-	}
-}
-
 // TestDir_whereTheyStand checks that snapshots are kept with the
 // application, and not in a vault the user may move away.
 func TestDir_whereTheyStand(t *testing.T) {

@@ -406,21 +406,6 @@ func TestDemoStyles_theOnesTheRepoGivesAreStyles(t *testing.T) {
 	}
 }
 
-// TestThemes_theAppsOwnComeFirst checks the order the menu shows: the
-// styles the app was made with, and then the ones the user brought.
-func TestThemes_theAppsOwnComeFirst(t *testing.T) {
-	dir := t.TempDir()
-	write(t, filepath.Join(dir, "mine.json"),
-		[]byte(`{"id":"mine","name":"mine"}`))
-	got := Themes(dir)
-	if len(got) != len(builtin)+1 {
-		t.Fatalf("there are %d styles, want %d", len(got), len(builtin)+1)
-	}
-	if got[0].ID != Ink || got[len(got)-1].ID != "mine" {
-		t.Errorf("the styles are in the order %v", idsOf(got))
-	}
-}
-
 // TestGet_aNameThatIsNoneOfThemIsTheFirst checks the way out of a style
 // the user has taken away: the first of them, which is the one a first
 // start has, and never one that is not there at all.
@@ -436,15 +421,6 @@ func TestGet_aNameThatIsNoneOfThemIsTheFirst(t *testing.T) {
 	if !Has(themes, Lapis) || Has(themes, "gone") {
 		t.Errorf("Has is wrong about the styles")
 	}
-}
-
-// idsOf is the ids of the styles, in their order.
-func idsOf(themes []Theme) []string {
-	ids := make([]string, 0, len(themes))
-	for _, t := range themes {
-		ids = append(ids, t.ID)
-	}
-	return ids
 }
 
 // write puts a file in the place it is named for.
