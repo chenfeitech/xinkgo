@@ -10,3 +10,6 @@ mygo_windows_*.syso
 *.log
 .idea/
 .vscode/
+
+# CodeBuddy local settings (personal overrides, not committed).
+/.codebuddy/settings.local.json
