@@ -80,15 +80,6 @@ var supportedCapabilities = []Capability{
 // contract uses, so the two cannot drift apart.
 var unsupportedAPIs = ContractStubAPIs
 
-func demoHasIssueArg(r Report, code, arg string) bool {
-	for _, one := range r.Issues {
-		if one.Code == code && one.Arg == arg {
-			return true
-		}
-	}
-	return false
-}
-
 // A shimAPI issue is an annotation, not a failure: ScanSource emits one for
 // every API pattern it finds. The demos only have to avoid the hard stops.
 func TestDemoPlugins_packagesScanWithoutHardErrors(t *testing.T) {

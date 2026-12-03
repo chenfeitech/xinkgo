@@ -15,8 +15,8 @@
 
 1. **禁用 cgo**：一切必须在 `CGO_ENABLED=0` 下编译。不引入需要 cgo 的依赖，
    跨平台差异用文件名后缀（`xxx_windows.go`）。
-2. **依赖方向单向**：`cmd/xinkgo → internal/app → internal/{view,config,logging,sysinfo}`。
-   `view`/`config`/`sysinfo` **不得** import `internal/app`。
+2. **依赖方向单向**：`cmd/xinkgo → internal/app → internal/{view,config,logging,plugin}`。
+   `view`/`config`/`plugin` **不得** import `internal/app`。
 3. **只有 `internal/app` 知道应用生命周期**：启动、退出、菜单、窗口、IPC 绑定
    都在这里；视图只画界面。
 4. **应用目录只能在 `WhenReady` 里取**，且必须先 `mygo.App.SetName`（名字决定

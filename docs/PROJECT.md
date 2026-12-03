@@ -12,7 +12,7 @@
 | 项 | 值 |
 |---|---|
 | 目标平台（优先级） | **P0 macOS**（`darwin/arm64` 开发机首要，`darwin/amd64` 同优先级）→ P1 `windows/amd64` → P2 `windows/arm64`、`linux/amd64`（CI 冒烟） |
-| 界面形态 | **原生 UI**（`mygo/ui`，MyGo 自己用 GPU 画，无 HTML/JS/webview）；同时**预留 Web 窗口**能力 |
+| 界面形态 | **原生 UI**（`mygo/ui`，MyGo 自己用 GPU 画，无 HTML/JS/webview）；应用内网页由 Web viewer 标签页或独立网页窗口承载 |
 | 语言 / 框架 | Go 1.27（模块声明 1.27.3）+ MyGo v0.11.1 |
 | cgo | **禁用**（`CGO_ENABLED=0`），因此任意机器都能交叉编译到其它平台 |
 | 前端工具链 | 无（原生 UI 不需要 Bun/Node；未来接入 Web 窗口时再引入） |
@@ -34,9 +34,8 @@
   与产物输出（`.app` + `.dmg`）最先得到保证；问题在这台机器上最早暴露。
 - **原生 UI 打底**：单二进制、无 webview 进程、内存与启动开销小，在 macOS 上
   不依赖任何额外运行时。
-- **保留 Web 窗口**：主窗口是原生 UI，但应用已通过 `mygo.Bind` 暴露了 Go 服务
-  （`system.Info`），随时可以开一个走系统 webview 的窗口、接入前端；
-  `internal/app/web.go` 就是这个接缝。
+- **应用内看网页**：主窗口是原生 UI；外链按设置交给系统浏览器、独立网页窗口
+  （`openWebURL`）或 Web viewer 的标签页，入口在 `internal/app/web.go`。
 - **纯 Go 无 cgo**：从 macOS 交叉编译 Windows 与 Linux 产物，CI 不需要对应机器
   也能出可执行文件（macOS 的 `.dmg` 与 Windows 的安装器仍需在各自系统上产出）。
 
@@ -54,7 +53,7 @@ xinkgo/
 ├── internal/
 │   ├── app/                 生命周期与外壳：装配、菜单、窗口、IPC、设置窗口
 │   │   ├── app.go               装配与生命周期；app_vault.go 库；app_apply.go 配置生效
-│   │   ├── window.go / host.go / web.go   主窗口 / IPC 绑定 / Web 窗口预留
+│   │   ├── window.go / host.go / web.go   主窗口 / IPC 绑定 / 外链与网页窗口
 │   │   ├── menu.go / files.go / export.go / wechat.go / ask.go   菜单与各处编排
 │   │   ├── watch.go              盯库的外部改动，交回主线程
 │   │   ├── settings*.go          设置窗口，一页一个文件
@@ -79,7 +78,7 @@ xinkgo/
 │   │   └── secret/ fs/   钥匙串 / 库内文件操作
 │   ├── 工具（纯函数，谁都可以 import）
 │   │   ├── locale/   文案 catalog（生成物 + 两份 JSON）
-│   │   └── fuzzy/ keymap/ logging/ sysinfo/
+│   │   └── fuzzy/ keymap/ logging/
 │   └── …共 29 个包
 ├── assets/                  不随产物发布的素材：应用图标的 .icns 与它的 PNG
 │   ├── xink.icns            macOS 应用图标（打包时原样写进 .app）
@@ -104,9 +103,9 @@ xinkgo/
 **分层与依赖方向**（只能单向，不得反向或循环）：
 
 ```
-cmd/xinkgo  →  internal/app  →  internal/{view, config, logging, sysinfo,
-                                            export, theme, wechat, plugin, ai, …}
-                                   view   → sysinfo, theme, config, geom, …
+cmd/xinkgo  →  internal/app  →  internal/{view, config, logging, export,
+                                            theme, wechat, plugin, ai, …}
+                                   view   → theme, config, geom, …
                                    geom   → config, state, ui
                                    logging → config
                                    config  → theme
@@ -115,7 +114,7 @@ cmd/xinkgo  →  internal/app  →  internal/{view, config, logging, sysinfo,
 方向只有一条：箭头右边的包不认识箭头左边的包。view 与 config 都不 import app。
 ```
 
-- `internal/view`、`config`、`sysinfo`、`export` **不 import `internal/app`**：它们必须在
+- `internal/view`、`config`、`export` **不 import `internal/app`**：它们必须在
   没有运行中的应用时可测。
 - `internal/app` 是唯一知道应用生命周期的包（启动、退出、窗口、菜单、IPC）。
 - 平台差异用文件名后缀（`xxx_windows.go`），不用运行时 `switch`。
@@ -221,7 +220,7 @@ make check        # gofmt + go vet + go test + 全平台编译（macOS 先）+ �
 ### 4.2 目录约定
 
 - `cmd/xinkgo` 只有 `main`；`internal/app` 管生命周期；`internal/view` 画界面；
-  `internal/config` 管持久化；纯数据另起小包（如 `internal/sysinfo`）；静态资源
+  `internal/config` 管持久化；纯数据另起小包；静态资源
   进 `resources/`；平台差异用 `_windows.go` 这类文件后缀。
 - 新增 `internal/` 包必须带同目录 `*_test.go`，并同步更新本文件的目录树与
   [CONTRIBUTING.md](CONTRIBUTING.md) 的放置规则表。
@@ -231,10 +230,10 @@ make check        # gofmt + go vet + go test + 全平台编译（macOS 先）+ �
 Conventional Commits，标题英文祈使式、≤ 50 字符：
 
 ```
-feat(view): add a web window button
+feat(view): open a link in the app's own web page
 
-- opens a webview window from the main window
-- binds system.Info for pages
+- opens a webview window from a link
+- keeps untrusted pages away from the app's services
 
 Closes #12
 ```
@@ -277,16 +276,15 @@ type：`feat`/`fix`/`refactor`/`perf`/`test`/`docs`/`build`/`chore`；scope 取�
 - 用户配置读写（`config.json`，原子替换，损坏时降级为默认值并告警）。
 - 结构化日志（开发到终端、安装版到日志文件，级别可配）。
 - 跨平台退出行为（Windows/Linux 关最后一个窗口即退出；macOS 留在 Dock）。
-- Web 窗口预留：`mygo.Bind(system{...})` + `openWebWindow()`，页面可调
-  `system.Info`。
+- 外链处理：`openOutside` / `openWebURL`，应用内打开时由 Web viewer 接管。
 - 测试示例：`config`（7 个用例）、`view`（5 个用例）、`logging`。
 - 门禁脚本与打包脚本。
 
 ## 6 下一步（骨架之后）
 
 1. 接入真实业务视图：在 `internal/view` 加窗口，在 `internal/app` 注册菜单。
-2. 需要前端时：加 `mygo.config.ts` 与 `src/`，用 `mygo generate` 生成
-   `system.Info` 的类型化 TS 客户端，Web 窗口从 `LoadHTML` 换成前端页面。
+2. 需要前端时：以 Web viewer 的标签页为入口，按 MyGo 的页面安全边界
+   接入前端资源。
 3. 打包分发：macOS 用 Developer ID 签名并公证（`mygo.json` 的
    `macos.signingIdentity`）；Windows 用 NSIS 安装器（Windows 机器或 CI
    `windows-latest`）与代码签名证书。

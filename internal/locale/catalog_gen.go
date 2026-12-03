@@ -4146,16 +4146,6 @@ func (msgs Messages) AiSectionPrompts() string {
 	return Catalog.Format(msgs.locale, "aiSectionPrompts", nil)
 }
 
-// AiSectionActions says "Actions and prompts"
-// in the language the app shows.
-func AiSectionActions() string { return In(i18n.Locale()).AiSectionActions() }
-
-// AiSectionActions says "Actions and prompts"
-// in the language of msgs.
-func (msgs Messages) AiSectionActions() string {
-	return Catalog.Format(msgs.locale, "aiSectionActions", nil)
-}
-
 // AiSectionTools says "Tools and skills"
 // in the language the app shows.
 func AiSectionTools() string { return In(i18n.Locale()).AiSectionTools() }

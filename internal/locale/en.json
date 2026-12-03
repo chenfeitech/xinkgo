@@ -525,7 +525,6 @@
   "aiSectionModels": "Models",
   "aiSectionChat": "Asking",
   "aiSectionPrompts": "Actions, prompts and quick words",
-  "aiSectionActions": "Actions and prompts",
   "aiSectionTools": "Tools and skills",
   "aiPresetGroup": "Actions, prompts and quick words",
   "aiPresetGroupNote": "The words the app ships with for polishing, condensing, translating and the like, and the ones you wrote. They stand in a row above the place to ask. Turn one off, change what it asks, or add your own.",

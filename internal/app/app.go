@@ -21,7 +21,6 @@ import (
 	"github.com/helightxu/xinkgo/internal/session"
 	"github.com/helightxu/xinkgo/internal/skill"
 	"github.com/helightxu/xinkgo/internal/state"
-	"github.com/helightxu/xinkgo/internal/sysinfo"
 	"github.com/helightxu/xinkgo/internal/task"
 	"github.com/helightxu/xinkgo/internal/vault"
 	"github.com/helightxu/xinkgo/internal/view"
@@ -135,7 +134,6 @@ func Run() error {
 	})
 
 	app.WhenReady(func() {
-		info := sysinfo.Current(Name, version(app))
 		st, err := boot(app)
 		if err != nil {
 			slog.Error("startup failed", "err", err)
@@ -150,9 +148,6 @@ func Run() error {
 		// code themes follow the appearance on their own, and every
 		// window puts the scheme the user chose on top of it.
 		mygo.Theme.SetSource(mygo.ThemeSource(st.config.Basic.Appearance))
-		// Bound for windows that show a page: mygo generate writes their
-		// typed client from this and whatever else is bound here.
-		mygo.Bind(system{info: info})
 		current.refreshMenu()
 		// A language chosen later, or the machine's changing while the
 		// app follows it, is said again by the menu.
@@ -422,15 +417,6 @@ func (s *appState) restoreOpenNotes() {
 	if on.Active != nil && session.Within(s.root, *on.Active) {
 		s.ws.Tabs.Activate(*on.Active)
 	}
-}
-
-// version is the version mygo build linked in, or the one in the source
-// when a build has none.
-func version(app *mygo.Application) string {
-	if v := app.Version(); v != "" {
-		return v
-	}
-	return Version
 }
 
 // development reports whether this is a build someone is working on: it

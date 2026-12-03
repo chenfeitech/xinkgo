@@ -381,9 +381,3 @@ func isAbove(a, b string) bool {
 	return rel != "." && !filepath.IsAbs(rel) &&
 		!strings.HasPrefix(rel, "..")
 }
-
-// Readable reports whether a directory can be listed.
-func Readable(path string) bool {
-	_, err := os.ReadDir(path)
-	return err == nil
-}

@@ -403,10 +403,6 @@ func (b *BasicConfig) fillMissing(d BasicConfig) {
 	b.TreeFont.fillMissing(d.TreeFont)
 }
 
-func (f *FontConfig) isEmpty() bool {
-	return f.Family == "" && f.Size == 0 && f.LineHeight == 0 && f.Weight == ""
-}
-
 func (f *FontConfig) fillMissing(d FontConfig) {
 	if strings.TrimSpace(f.Family) == "" {
 		f.Family = d.Family

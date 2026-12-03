@@ -391,7 +391,7 @@ OnWebCloseTab/OnWebShowPreview`；`internal/app/web_viewer.go` 拥有
   `nil`；用户点的 `target="_blank"` 在 handler 里把 `req.URL` 交给 Go 新建
   标签，同样返回 `nil` 拒绝原生弹窗，不让网页自己开窗口。
 - `SetPermissionHandler` 恒 false，`OnWillDownload` 恒 `PreventDefault`，
-  `TrustedOrigins` 留空；远程页不能调 `system.Info` 等任何绑定服务。
+  `TrustedOrigins` 留空；远程页不能调宿主 RPC 等任何绑定服务。
 - `Page.Eval` 只由 Go 主动发起（阅读视图、保存到库），不向远程页注入 Go 桥。
 
 **导航**：地址栏 `Submitted()` 后走 `internal/webviewer.Normalize` 再

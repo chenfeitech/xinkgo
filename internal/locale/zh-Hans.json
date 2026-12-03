@@ -464,7 +464,6 @@
   "aiSectionModels": "模型",
   "aiSectionChat": "提问",
   "aiSectionPrompts": "动作与提示词和快捷词",
-  "aiSectionActions": "动作与提示词",
   "aiSectionTools": "工具与技能",
   "aiPresetGroup": "动作与提示词和快捷词",
   "aiPresetGroupNote": "应用自带的优化、精简、翻译等动作与提示词，以及你自己写的快捷词。它们摆在输入框上面的一行里：可以停用、改提示词、排序或新增。",

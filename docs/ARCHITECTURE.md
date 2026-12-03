@@ -11,10 +11,10 @@
 │ internal/app      生命周期：命名 / 启动 /      │
 │                   菜单 / 窗口 / IPC 绑定      │
 ├─────────────┬──────────┬──────────┬──────────┤
-│ view        │ config   │ logging  │ sysinfo  │
-│ 界面（绘制）│ 持久化   │ 日志     │ 版本信息 │
+│ view        │ config   │ logging  │ plugin   │
+│ 界面（绘制）│ 持久化   │ 日志     │ 插件规则 │
 └─────────────┴──────────┴──────────┴──────────┘
-        ↑ 依赖方向单向，view/config/sysinfo 不依赖 app
+        ↑ 依赖方向单向，view/config/plugin 不依赖 app
 ```
 
 | 层 | 职责 | 不许做 |
@@ -27,7 +27,6 @@
 | `internal/export` | 把笔记写成自成一页的 HTML（PDF 由系统 webview 打印它） | 读文件、弹对话框（那些是 `internal/app` 的事） |
 | `internal/wechat` | 公众号排版：样式表与行内样式渲染（剪贴板里的 HTML 片段） | 读笔记的图片、写剪贴板（那些是 `internal/app` 的事） |
 | `internal/logging` | 配置 slog 的默认 logger | 业务日志之外的输出策略 |
-| `internal/sysinfo` | 版本与环境信息（纯数据） | 任何 I/O |
 | `internal/plugin` | Obsidian 插件 manifest、社区目录、能力扫描与兼容等级（纯数据） | 磁盘 I/O、窗口、依赖 `app` |
 | `internal/textfile` | 文本文件判类、内容嗅探、BOM/编码、源码围栏 | 写文件、画界面、依赖 `app`/`view` |
 | `internal/view/geom` | 几何：面板与编辑区宽度、留白、边距、换行列数、侧栏带 | 画东西、读 `ui.Context`；它是纯计算，可脱离窗口单测 |
@@ -41,13 +40,11 @@ main()
   └─ app.Run()
        ├─ mygo.App.SetName(Name)          // 先命名：它决定用户数据目录
        ├─ WhenReady(...)                  // 此时应用目录才可用
-       │    ├─ sysinfo.Current(name, version)
-       │    ├─ start(info)
+       │    ├─ boot(app)
        │    │    ├─ Path(PathUserData) → config.Load / 损坏则降级并回写
        │    │    ├─ Path(PathLogs)     → logging.Setup
-       │    │    └─ mygo.Bind(system{info})   // 供页面调用
-       │    ├─ home := view.NewHome(info); home.OnWeb = openWebWindow
-       │    ├─ SetMenu(mainMenu(info))
+       │    │    └─ 读取配置、日志与状态
+       │    ├─ refreshMenu()          // 菜单按当前库与键位重建
        │    └─ openMainWindow()          // 原生 UI 窗口，StateKey="main"
        ├─ OnWindowAllClosed / OnActivate  // 平台退出行为
        └─ mygo.App.Run()                 // 阻塞到退出
@@ -75,7 +72,7 @@ main()
 | 用户配置 | `config.json` | 用户数据目录（`config.Load/Save`） |
 | 配色方案 | `internal/theme` 的方案表（代码里） | 只存方案名，取色不落盘 |
 | 窗口位置尺寸 | MyGo 窗口状态 | `WindowOptions.StateKey` |
-| 应用版本 | 打包注入 / 源码常量 | `sysinfo.Info` |
+| 应用版本 | 打包注入 / 源码常量 | `internal/app.Version`、`mygo.json` |
 | 日志 | 追加写文件（安装版） | 日志目录 `xinkgo.log` |
 
 `config.Save` 先写 `config.json.tmp` 再替换目标文件（Windows 不允许 rename
@@ -89,7 +86,7 @@ main()
 | 新配置项 | `internal/config` 加字段 + 默认值 + 校验 + 测试 |
 | 新配色方案 | `internal/theme` 的 `schemes` 加一套（明暗两套 `Palette` + 代码预设）；下拉、色卡、校验都从这张表读 |
 | 新明暗行为 | `config.Basic.Appearance` + `mygo.Theme.SetSource`（`app.setAppearance`） |
-| Web 窗口 / 前端 | `internal/app/web.go` 的绑定服务 + `mygo generate` 生成 TS 客户端 |
+| Web 窗口 / 前端 | `internal/app/web.go` 的 `openOutside` / `openWebURL` 与 `internal/app/web_viewer.go` 的 Web viewer |
 | 平台差异行为 | `internal/app/platform_<goos>.go` |
 | 新界面文案 / 新语言 | `internal/locale` 的 `en.json` 与 `zh-Hans.json`，`go tool mygo generate` 生成 `locale.Xxx()` |
 | Obsidian 兼容插件 | `internal/plugin` 加纯解析/扫描；`internal/app/plugin_*.go` 加协议、宿主、RPC、目录与管理器；`resources/obsidian-shim/` 加 JS shim |

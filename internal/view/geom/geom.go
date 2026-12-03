@@ -322,14 +322,3 @@ func (g Geometry) EditorWidth(win float32) float32 {
 	}
 	return max(win-side-clear, 0)
 }
-
-// PanelWidthDragged is how wide a drag may make a panel: what the drag
-// asks for, but never so much that the note's pane is left with less than
-// the note needs, once the other panel and the lines that part them have
-// taken theirs. A window with no room to spare gives the panel its
-// narrowest all the same: what is then too wide is cut off by the
-// window's own edge, and the note is not.
-func (g Geometry) PanelWidthDragged(win float32, other, v float32) float32 {
-	room := win - other - g.NoteMinWidth() - 2*DividerGrip
-	return min(v, max(room, MinPanelWidth))
-}

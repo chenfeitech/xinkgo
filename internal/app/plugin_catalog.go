@@ -54,12 +54,6 @@ func (h *pluginHost) refreshCompatible() []plugin.CompatibleEntry {
 	return nil
 }
 
-func (h *pluginHost) compatibleList() []plugin.CompatibleEntry {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return append([]plugin.CompatibleEntry(nil), h.compatible...)
-}
-
 func (h *pluginHost) refreshCatalog() {
 	h.mu.Lock()
 	if h.catalogLoading {

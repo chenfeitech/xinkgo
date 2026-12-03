@@ -105,7 +105,6 @@ internal/
   view/              窗口界面（MyGo 原生 UI），由状态绘制
   config/            用户配置：读、写、校验
   logging/           slog 初始化
-  sysinfo/           版本与运行环境信息（纯数据）
 assets/              不随产物发布的素材：应用图标的 .icns 与它的 PNG
 resources/           随应用发布的资源：整目录进产物，由应用运行时读取
 docs/                工程文档
@@ -122,7 +121,7 @@ Makefile             开发入口（构建/运行/测试/调试）
 | 一个窗口画什么、点一下发生什么 | `internal/view`（一块界面一个文件） |
 | 多少 DIPs 的计算（宽度、留白、边距、换行列数） | `internal/view/geom`，别写在绘制代码里 |
 | 读写用户数据目录里的文件 | `internal/config`（设置）/ `internal/state`（窗口状态）/ 新增的持久化包 |
-| 纯数据、纯计算，无 IO | 独立小包，如 `internal/sysinfo`、`internal/fuzzy`、`internal/plugin` |
+| 纯数据、纯计算，无 IO | 独立小包，如 `internal/fuzzy`、`internal/plugin` |
 | 库、笔记、索引、模型这类领域逻辑 | 对应的领域包（`vault` / `note` / `index` / `ai` …），不写进 `app` |
 | 平台差异 | `文件名_<goos>.go`（如 `platform_windows.go`），不用运行时 `switch` |
 | 随包发布的静态文件 | `resources/` |
@@ -133,14 +132,13 @@ Makefile             开发入口（构建/运行/测试/调试）
 **依赖方向只允许单向**，不允许反向或循环：
 
 ```
-cmd/xinkgo  →  internal/app  →  internal/{view,config,logging,sysinfo,export,plugin}
-                                    └── internal/view → internal/sysinfo
+cmd/xinkgo  →  internal/app  →  internal/{view,config,logging,export,plugin}
                                     └── internal/logging → internal/config
                                     └── internal/export → internal/theme
                                     └── internal/{media,vault,note,view} → internal/textfile
 ```
 
-- `internal/view`、`internal/config`、`internal/sysinfo`、`internal/export`
+- `internal/view`、`internal/config`、`internal/export`
   **不得** import `internal/app`：它们必须能在没有运行中的应用时被测试。
 - `internal/app` 是唯一知道应用生命周期（启动、退出、窗口、菜单）的包。
 - `internal/textfile` 是叶子包：只依赖标准库与 `mygo/ui/editor`，`media`、
@@ -197,7 +195,7 @@ cmd/xinkgo  →  internal/app  →  internal/{view,config,logging,sysinfo,export
   | `chore` | 其他杂项 |
 
 - **scope**：包名或模块名，取自目录：`app`、`view`、`config`、`logging`、
-  `sysinfo`、`scripts`、`docs`、`deps`。跨包改动取主要那个，或用 `*`。
+  `scripts`、`docs`、`deps`。跨包改动取主要那个，或用 `*`。
 - **body**：写**为什么**改、以及改了什么（可选，但非显然的改动必须写）。
 - **footer**：`Closes #12`、`Refs #34`；破坏性变更写
   `BREAKING CHANGE: ...`。

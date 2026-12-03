@@ -223,7 +223,7 @@
 
 ## 11. 工程与质量
 
-- 分层 ✅：`cmd/xinkgo → internal/app → internal/{view,config,logging,sysinfo}`，`view`/`config` 不反向依赖 `app`。
+- 分层 ✅：`cmd/xinkgo → internal/app → internal/{view,config,logging,plugin}`，`view`/`config` 不反向依赖 `app`。
 - `CGO_ENABLED=0` ✅，全平台编译（darwin 双架构 / windows 双架构 / linux-amd64）。
 - 测试：42 个测试文件、458 个 `Test*` 函数；`go test ./...` 除 `internal/ai` 外全绿
   （`internal/ai` 的失败是沙箱禁止监听端口导致 `httptest` panic，非代码缺陷）。
