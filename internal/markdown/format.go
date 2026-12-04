@@ -5,8 +5,10 @@ package markdown
 
 import (
 	"strings"
+	"time"
 
 	"github.com/helightxu/xinkgo/internal/locale"
+	"github.com/helightxu/xinkgo/internal/templating"
 )
 
 // Format is one button of the Markdown toolbar.
@@ -201,21 +203,57 @@ type Plan struct {
 }
 
 // FrontMatterPlan is the front matter a note is given when the button is
-// pressed. It belongs at the very top of the source: a block anywhere
-// else is not front matter, and one already at the top must not be
-// written twice. The caret stands on the first line a user would fill in.
-func FrontMatterPlan(text string) Plan {
+// pressed. Its metadata comes from the preview settings: only a Markdown
+// note has a front matter block, and the other kinds of file keep their
+// own toolbar. A template may name {{title}}, {{date}}, {{time}} and the
+// inline formats, as the Daily notes templates do. It belongs at the
+// very top of the source: a block anywhere else is not front matter,
+// and one already at the top must not be written twice.
+func FrontMatterPlan(text, template, dateFormat, timeFormat string,
+	now time.Time) Plan {
 	const fence = "---\n"
 	if strings.HasPrefix(text, fence+"\n"+fence) ||
-		strings.HasPrefix(text, "+++\n\n+++") {
+		strings.HasPrefix(text, "+++\n\n+++") ||
+		strings.HasPrefix(text, "---\n") &&
+			strings.Contains(text, "\n---\n") {
 		return Plan{}
 	}
+	metadata, err := templating.Expand(template, templating.Vars{
+		Title:      noteTitle(text),
+		Now:        now,
+		DateFormat: dateFormat,
+		TimeFormat: timeFormat,
+	})
+	if err != nil {
+		// A bad inline format must not write half a template: the
+		// closed empty block is always a usable front matter.
+		metadata = ""
+	}
+	metadata = strings.TrimRight(metadata, "\n")
+	caret := len(fence)
 	inserted := fence + "\n" + fence
+	if metadata != "" {
+		inserted = fence + metadata + "\n" + fence
+		caret += len(metadata) + 1
+	}
 	if text != "" {
 		inserted += "\n"
 	}
 	return Plan{Start: 0, End: 0, Text: inserted,
-		Caret: len(fence)}
+		Caret: caret}
+}
+
+// noteTitle is the first heading of the note, or nothing when it has
+// none yet: what {{title}} in a template stands for.
+func noteTitle(text string) string {
+	for _, line := range strings.Split(text, "\n") {
+		trimmed := strings.TrimLeft(line, " \t")
+		if !strings.HasPrefix(trimmed, "# ") {
+			continue
+		}
+		return strings.TrimSpace(strings.TrimPrefix(trimmed, "# "))
+	}
+	return ""
 }
 
 // Plan is what the button does to a note with the text between selStart
@@ -223,7 +261,7 @@ func FrontMatterPlan(text string) Plan {
 // caret stands in it, which is what makes one button serve both.
 func (f Format) Plan(text string, selStart, selEnd int) Plan {
 	if f == FrontMatter {
-		return FrontMatterPlan(text)
+		return FrontMatterPlan(text, "", "", "", time.Time{})
 	}
 	before, after, kind := f.syntax()
 	if selStart > selEnd {

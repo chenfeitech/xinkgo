@@ -4,12 +4,15 @@
 package view
 
 import (
+	"time"
+
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/editor"
 	"github.com/helightxu/xinkgo/internal/datafile"
 	"github.com/helightxu/xinkgo/internal/locale"
 	xmd "github.com/helightxu/xinkgo/internal/markdown"
 	"github.com/helightxu/xinkgo/internal/media"
+	"github.com/helightxu/xinkgo/internal/templating"
 	"github.com/helightxu/xinkgo/internal/view/geom"
 )
 
@@ -242,7 +245,14 @@ func (w *Workspace) Format(f xmd.Format) {
 	}
 	ed := n.Editor
 	sel := ed.Selection()
-	p := f.Plan(ed.Buffer.String(), sel.Anchor, sel.Head)
+	text := ed.Buffer.String()
+	p := f.Plan(text, sel.Anchor, sel.Head)
+	if f == xmd.FrontMatter {
+		p = xmd.FrontMatterPlan(text,
+			w.Config.Preview.FrontMatter,
+			templating.DefaultDateFormat,
+			templating.DefaultTimeFormat, time.Now())
+	}
 	if p.Text == "" {
 		return // a front matter block already at the top
 	}

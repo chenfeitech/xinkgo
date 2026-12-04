@@ -3,6 +3,7 @@ package markdown
 import (
 	"strings"
 	"testing"
+	"time"
 )
 
 // applied is what an editor does with a plan: the words between the plan's
@@ -112,6 +113,43 @@ func TestFrontMatterPlan_putsOneBlockAtTheTop(t *testing.T) {
 	if got := applied("", FrontMatter.Plan("", 0, 0)); got !=
 		"---\n\n---\n" {
 		t.Errorf("empty note = %q", got)
+	}
+	// A note that already has metadata between its fences is left
+	// alone, not just the empty block.
+	withMeta := "---\ntitle: A\n---\n\n# a note\n"
+	if got := applied(withMeta,
+		FrontMatter.Plan(withMeta, 0, 0)); got != withMeta {
+		t.Errorf("a note with front matter changed: %q", got)
+	}
+}
+
+// TestFrontMatterPlan_expandsTheConfiguredTemplate checks that the
+// template from the settings is written between the fences, with its
+// variables expanded, and that a bad inline format still gives a
+// closed block rather than half a template.
+func TestFrontMatterPlan_expandsTheConfiguredTemplate(t *testing.T) {
+	now := time.Date(2026, 11, 6, 15, 4, 5, 0, time.Local)
+	text := "# My note\n"
+	template := "title: {{title}}\ncreated: {{date}}\nat: {{time}}"
+	got := applied(text, FrontMatterPlan(text, template,
+		"YYYY-MM-DD", "HH:mm", now))
+	want := "---\ntitle: My note\ncreated: 2026-11-06\n" +
+		"at: 15:04\n---\n\n# My note\n"
+	if got != want {
+		t.Fatalf("note = %q, want %q", got, want)
+	}
+	// A bad inline format is shown as an error by the settings; the
+	// button must still write a usable front matter block.
+	bad := applied(text, FrontMatterPlan(text,
+		"date: {{date:Do}}", "", "", now))
+	if !strings.HasPrefix(bad, "---\n\n---\n") {
+		t.Errorf("a bad template wrote %q", bad)
+	}
+	// A template with trailing blank lines is not given extra ones.
+	trimmed := applied("", FrontMatterPlan("", "tags: []\n\n",
+		"", "", now))
+	if trimmed != "---\ntags: []\n---\n" {
+		t.Errorf("trailing lines = %q", trimmed)
 	}
 }
 

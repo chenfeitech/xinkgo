@@ -1394,6 +1394,46 @@ func (msgs Messages) SettingDensityNote() string {
 	return Catalog.Format(msgs.locale, "settingDensityNote", nil)
 }
 
+// GroupFrontMatter says "Front matter"
+// in the language the app shows.
+func GroupFrontMatter() string { return In(i18n.Locale()).GroupFrontMatter() }
+
+// GroupFrontMatter says "Front matter"
+// in the language of msgs.
+func (msgs Messages) GroupFrontMatter() string {
+	return Catalog.Format(msgs.locale, "groupFrontMatter", nil)
+}
+
+// SettingFrontMatterNote says "The metadata the Front matter button puts between the --- fences of a Markdown note. Other file kinds are not changed."
+// in the language the app shows.
+func SettingFrontMatterNote() string { return In(i18n.Locale()).SettingFrontMatterNote() }
+
+// SettingFrontMatterNote says "The metadata the Front matter button puts between the --- fences of a Markdown note. Other file kinds are not changed."
+// in the language of msgs.
+func (msgs Messages) SettingFrontMatterNote() string {
+	return Catalog.Format(msgs.locale, "settingFrontMatterNote", nil)
+}
+
+// SettingFrontMatterPlaceholder says "title: ... | tags: [] | created: ..."
+// in the language the app shows.
+func SettingFrontMatterPlaceholder() string { return In(i18n.Locale()).SettingFrontMatterPlaceholder() }
+
+// SettingFrontMatterPlaceholder says "title: ... | tags: [] | created: ..."
+// in the language of msgs.
+func (msgs Messages) SettingFrontMatterPlaceholder() string {
+	return Catalog.Format(msgs.locale, "settingFrontMatterPlaceholder", nil)
+}
+
+// SettingFrontMatterVars says "The first heading, the date, the time, and their inline formats are available. Leave empty for a blank block."
+// in the language the app shows.
+func SettingFrontMatterVars() string { return In(i18n.Locale()).SettingFrontMatterVars() }
+
+// SettingFrontMatterVars says "The first heading, the date, the time, and their inline formats are available. Leave empty for a blank block."
+// in the language of msgs.
+func (msgs Messages) SettingFrontMatterVars() string {
+	return Catalog.Format(msgs.locale, "settingFrontMatterVars", nil)
+}
+
 // AppearanceSystem says "Follow the machine"
 // in the language the app shows.
 func AppearanceSystem() string { return In(i18n.Locale()).AppearanceSystem() }

@@ -15,6 +15,7 @@ import (
 
 // previewSettings is what a note looks like beside what it says.
 func (s *appState) previewSettings(c *ui.Context) {
+	th := c.Theme()
 	toggle(c, locale.SettingSyncScroll(), locale.SettingSyncScrollNote(),
 		&s.draft.cfg.Preview.SyncScroll)
 	choiceNamed(c, locale.SettingSyncMode(), locale.SettingSyncModeNote(),
@@ -33,6 +34,23 @@ func (s *appState) previewSettings(c *ui.Context) {
 		float64(config.MinPadding), float64(config.MaxPadding))
 	choiceNamed(c, locale.SettingDensity(), locale.SettingDensityNote(),
 		&s.draft.cfg.Preview.Density, densities, densityName)
+	group(c, locale.GroupFrontMatter(), func() {
+		ui.Column(c).FillWidth().Gap(th.Space(1)).
+			Padding(th.Space(2.5), settingsRowPad).Children(func() {
+			ui.Text(c, locale.SettingFrontMatterNote()).
+				FontSize(th.FontSize - 1).
+				TextColor(th.TextMuted)
+			ui.TextArea(c,
+				&s.draft.cfg.Preview.FrontMatter).
+				FillWidth().MinHeight(th.Space(10)).
+				Placeholder(
+					locale.SettingFrontMatterPlaceholder())
+			ui.Text(c, locale.SettingFrontMatterVars()).
+				FontSize(th.FontSize - 1).
+				TextColor(th.TextMuted)
+		})
+		ui.Box(c).FillWidth().Height(1).Background(th.Border)
+	})
 	group(c, locale.GroupExport(), func() {
 		choiceNamed(c, locale.ExportPageSize(),
 			locale.ExportPageSizeNote(), &s.draft.cfg.Export.PageSize,

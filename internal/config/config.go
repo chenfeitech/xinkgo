@@ -86,6 +86,10 @@ const (
 	// not.
 	DefaultMarginRight uint32 = 0
 	MaxMarginRight     uint32 = 120
+	// maxFrontMatterLen is how much metadata the Front matter button
+	// will write between the fences. A template longer than this is cut
+	// to it, so a bad config.json cannot fill a note on one press.
+	maxFrontMatterLen = 2000
 )
 
 // How large a text file the editor will hold. A file of megabytes is not
@@ -183,6 +187,11 @@ type PreviewConfig struct {
 	// touching the app. Empty is the folder of the app's own, which is
 	// the way a first start has it.
 	WechatThemeDir string `json:"wechat_theme_dir"`
+	// FrontMatter is the text the toolbar's Front matter button puts
+	// between the --- fences of a Markdown note. It is the metadata
+	// only, without the fences: an empty one keeps the blank block of a
+	// first start. Other file kinds do not use it.
+	FrontMatter string `json:"front_matter"`
 }
 
 // HighlightConfig is the theme of code blocks.
@@ -250,6 +259,7 @@ func Default() AppConfig {
 			PaddingY:     DefaultPaddingY,
 			MaxWidth:     0,
 			Density:      DensityNormal,
+			FrontMatter:  "",
 		},
 		Highlight: HighlightConfig{Theme: HighlightXink},
 		Export: ExportConfig{
@@ -454,6 +464,9 @@ func (p *PreviewConfig) fillMissing(d PreviewConfig) {
 	if p.Density == "" {
 		p.Density = d.Density
 	}
+	if p.FrontMatter == "" {
+		p.FrontMatter = d.FrontMatter
+	}
 }
 
 // migrate moves the settings older versions wrote elsewhere. It runs once
@@ -533,6 +546,10 @@ func (c *AppConfig) Sanitize() {
 	p.PaddingX = clampU32(p.PaddingX, MinPadding, MaxPadding)
 	p.PaddingY = clampU32(p.PaddingY, MinPadding, MaxPadding)
 	p.MaxWidth = minU32(p.MaxWidth, 4096)
+	p.FrontMatter = strings.TrimRight(p.FrontMatter, "\n")
+	if len(p.FrontMatter) > maxFrontMatterLen {
+		p.FrontMatter = p.FrontMatter[:maxFrontMatterLen]
+	}
 	if !oneOf(p.Density, DensityCompact, DensityNormal, DensityRelaxed) {
 		p.Density = DensityNormal
 	}

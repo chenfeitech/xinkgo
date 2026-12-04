@@ -3,6 +3,7 @@ package view
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/markdown"
@@ -38,7 +39,7 @@ func TestMarkdownOptions_frontmatterIsEnabled(t *testing.T) {
 // front matter block, and the HTML chains leave the metadata out.
 func TestFrontMatterButton_writesWhatThePreviewFolds(t *testing.T) {
 	text := "# a note\n"
-	p := xmd.FrontMatter.Plan(text, 0, 0)
+	p := xmd.FrontMatterPlan(text, "", "", "", time.Time{})
 	src := text[:p.Start] + p.Text + text[p.End:]
 	var o markdown.Options
 	o.EnableFrontmatter()
@@ -58,6 +59,43 @@ func TestFrontMatterButton_writesWhatThePreviewFolds(t *testing.T) {
 	if !tester.HasText("Front matter") || !tester.HasText("a note") {
 		t.Errorf("the preview lost the block or the note: %v",
 			tester.Texts())
+	}
+}
+
+// TestFrontMatterButton_usesTheConfiguredTemplate checks that a press
+// reads the template from the window's settings, not a hardcoded block,
+// and that a non-Markdown file keeps its own toolbar.
+func TestFrontMatterButton_usesTheConfiguredTemplate(t *testing.T) {
+	_, a, _ := vaultWithNotes(t)
+	w := NewWorkspace(config.Default())
+	w.Config.Preview.FrontMatter = "title: {{title}}\n" +
+		"created: {{date}}"
+	n, err := w.Tabs.Open(a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n.Editor.Buffer.Set("# My note\n")
+	w.Layout.Left, w.Layout.Right = 0, 0
+	tester := ui.NewTester(w.View, 1100, 400)
+	tester.Frame()
+	if err := tester.Click(xmd.FrontMatter.Label()); err != nil {
+		t.Fatalf("the front matter button could not be pressed: %v", err)
+	}
+	got := n.Editor.Buffer.String()
+	if !strings.HasPrefix(got, "---\ntitle: My note\ncreated: ") ||
+		!strings.Contains(got, "\n---\n\n# My note\n") {
+		t.Errorf("the template was not used: %q", got)
+	}
+
+	// A text file that is not a note keeps its own tool bar, so the
+	// button is not offered at all.
+	data, _, _ := textWindow(t, "app.js", []byte("const x = 1;\n"),
+		config.DefaultMaxTextFileBytes)
+	data.Layout.Left, data.Layout.Right = 0, 0
+	other := ui.NewTester(data.View, 1100, 400)
+	other.Frame()
+	if other.HasText(xmd.FrontMatter.Desc()) {
+		t.Error("the front matter button was offered for a source file")
 	}
 }
 

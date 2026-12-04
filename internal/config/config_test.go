@@ -43,6 +43,9 @@ func TestLoad_missingFileGivesDefaults(t *testing.T) {
 	if cfg.Preview.SyncMode != SyncRatio || cfg.Preview.ImageDisplay != ImageFitWidth {
 		t.Errorf("preview %+v, want the defaults", cfg.Preview)
 	}
+	if cfg.Preview.FrontMatter != "" {
+		t.Errorf("front matter = %q, want the blank block", cfg.Preview.FrontMatter)
+	}
 	if cfg.Highlight.Theme != HighlightXink {
 		t.Errorf("highlight %q, want %q", cfg.Highlight.Theme, HighlightXink)
 	}
@@ -163,6 +166,22 @@ func TestSanitize_clampsOutOfRangeValues(t *testing.T) {
 	}
 	if cfg.Preview.Density != DensityNormal {
 		t.Errorf("density %q, want %q", cfg.Preview.Density, DensityNormal)
+	}
+}
+
+// TestSanitize_frontMatterIsClamped checks a template written into
+// config.json by hand: trailing blank lines go, and one too long for a
+// note is cut to a length the button will still write.
+func TestSanitize_frontMatterIsClamped(t *testing.T) {
+	cfg := load(t, `{"preview":{"front_matter":"title: a\n\n\n"}}`)
+	if got := cfg.Preview.FrontMatter; got != "title: a" {
+		t.Errorf("front matter = %q, want the trailing lines gone", got)
+	}
+	long := strings.Repeat("x", maxFrontMatterLen+100)
+	cfg = load(t, `{"preview":{"front_matter":"`+long+`"}}`)
+	if got := len(cfg.Preview.FrontMatter); got != maxFrontMatterLen {
+		t.Errorf("front matter is %d long, want %d", got,
+			maxFrontMatterLen)
 	}
 }
 
