@@ -65,7 +65,7 @@
 |---|---|---|---|
 | Markdown 渲染 | ✅ | `internal/view/preview.go:22` `previewPanel` | 用 MyGo `ui/markdown`，能力由框架决定 |
 | Front matter 折叠 | ✅ | `internal/view/preview.go` `markdownOptions`、`internal/markdown/format.go` `FrontMatterPlan` | MyGo 0.11.1 的 `EnableFrontmatter()`：笔记顶部 YAML/TOML 折叠为「Front matter」块；工具栏按钮在顶部插入 `---` 块且已有块时不重复，编辑器源码不变 |
-| Front matter 模板 | ✅ | `internal/config/config.go` `Preview.FrontMatter`、`internal/app/settings_preview.go` | 设置 ▸ 预览 ▸ Front matter 多行编辑模板；`{{title}}`（首个标题）/ `{{date}}` / `{{time}}` / 行内格式写入时展开；只作用于 Markdown 笔记，其他文件类型不出现该按钮；空模板仍是空块，坏格式回落空块，长度受 `Sanitize` 限制 |
+| Front matter 模板 | ✅ | `internal/config/config.go` `Preview.FrontMatter`、`internal/app/settings_preview.go` | 设置 ▸ 预览 ▸ Front matter 多行编辑模板；`{{title}}`（一级标题 / 首个标题 / 文件名回落）/ `{{date}}` / `{{time}}` / 行内格式写入时展开；只作用于 Markdown 笔记，其他文件类型不出现该按钮；空模板仍是空块，坏格式回落空块，长度受 `Sanitize` 限制 |
 | 非 Markdown 文本源码预览 | ✅ | `internal/view/preview.go` `previewText`、`internal/textfile` `Fence` | HTML/JS/CSS/Makefile/.env/LICENSE 等按 fenced code block 显示，按语言着色，不执行 HTML/JS |
 | 本地图片内联 | ✅ | `internal/view/preview.go:231` `markdownOptions` | `FileImages` 按目录解析，非 data URL |
 | 图片缓存 | ➖ | 框架内 | 无自研指纹缓存，无 5MB 上限 |

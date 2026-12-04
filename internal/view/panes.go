@@ -251,7 +251,7 @@ func (w *Workspace) Format(f xmd.Format) {
 		p = xmd.FrontMatterPlan(text,
 			w.Config.Preview.FrontMatter,
 			templating.DefaultDateFormat,
-			templating.DefaultTimeFormat, time.Now())
+			templating.DefaultTimeFormat, n.Path, time.Now())
 	}
 	if p.Text == "" {
 		return // a front matter block already at the top

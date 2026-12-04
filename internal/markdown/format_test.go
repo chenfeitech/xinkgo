@@ -132,7 +132,7 @@ func TestFrontMatterPlan_expandsTheConfiguredTemplate(t *testing.T) {
 	text := "# My note\n"
 	template := "title: {{title}}\ncreated: {{date}}\nat: {{time}}"
 	got := applied(text, FrontMatterPlan(text, template,
-		"YYYY-MM-DD", "HH:mm", now))
+		"YYYY-MM-DD", "HH:mm", "a.md", now))
 	want := "---\ntitle: My note\ncreated: 2026-11-06\n" +
 		"at: 15:04\n---\n\n# My note\n"
 	if got != want {
@@ -141,15 +141,42 @@ func TestFrontMatterPlan_expandsTheConfiguredTemplate(t *testing.T) {
 	// A bad inline format is shown as an error by the settings; the
 	// button must still write a usable front matter block.
 	bad := applied(text, FrontMatterPlan(text,
-		"date: {{date:Do}}", "", "", now))
+		"date: {{date:Do}}", "", "", "a.md", now))
 	if !strings.HasPrefix(bad, "---\n\n---\n") {
 		t.Errorf("a bad template wrote %q", bad)
 	}
 	// A template with trailing blank lines is not given extra ones.
 	trimmed := applied("", FrontMatterPlan("", "tags: []\n\n",
-		"", "", now))
+		"", "", "a.md", now))
 	if trimmed != "---\ntags: []\n---\n" {
 		t.Errorf("trailing lines = %q", trimmed)
+	}
+}
+
+// TestFrontMatterPlan_titleFallsBackToFileName checks what {{title}}
+// means when a note has no heading of its own: the name of its file,
+// as the index names it. This is a note a user often opens before it
+// has words in it at all.
+func TestFrontMatterPlan_titleFallsBackToFileName(t *testing.T) {
+	now := time.Date(2026, 11, 6, 15, 4, 5, 0, time.Local)
+	for _, one := range []struct {
+		text, file, want string
+	}{
+		{"# My note\n", "a.md", "My note"},
+		{"## Section only\n", "a.md", "Section only"},
+		{"plain words\n", "2026-12-04.md", "2026-12-04"},
+		{"", "未命名.md", "未命名"},
+	} {
+		got := applied(one.text, FrontMatterPlan(one.text,
+			"title: {{title}}", "", "", one.file, now))
+		want := "---\ntitle: " + one.want + "\n---\n"
+		if one.text != "" {
+			want += "\n"
+		}
+		if !strings.HasPrefix(got, want) {
+			t.Errorf("text %q file %q = %q, want %q", one.text,
+				one.file, got, want)
+		}
 	}
 }
 

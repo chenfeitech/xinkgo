@@ -39,7 +39,7 @@ func TestMarkdownOptions_frontmatterIsEnabled(t *testing.T) {
 // front matter block, and the HTML chains leave the metadata out.
 func TestFrontMatterButton_writesWhatThePreviewFolds(t *testing.T) {
 	text := "# a note\n"
-	p := xmd.FrontMatterPlan(text, "", "", "", time.Time{})
+	p := xmd.FrontMatterPlan(text, "", "", "", "a.md", time.Time{})
 	src := text[:p.Start] + p.Text + text[p.End:]
 	var o markdown.Options
 	o.EnableFrontmatter()
@@ -85,6 +85,17 @@ func TestFrontMatterButton_usesTheConfiguredTemplate(t *testing.T) {
 	if !strings.HasPrefix(got, "---\ntitle: My note\ncreated: ") ||
 		!strings.Contains(got, "\n---\n\n# My note\n") {
 		t.Errorf("the template was not used: %q", got)
+	}
+	// A note with no heading in its text still gets the name of the
+	// file, as the app calls it everywhere else.
+	n.Editor.Buffer.Set("plain words\n")
+	tester.Frame()
+	if err := tester.Click(xmd.FrontMatter.Label()); err != nil {
+		t.Fatalf("the front matter button could not be pressed: %v", err)
+	}
+	if got := n.Editor.Buffer.String(); !strings.Contains(got,
+		"title: a") {
+		t.Errorf("the file name was not used for {{title}}: %q", got)
 	}
 
 	// A text file that is not a note keeps its own tool bar, so the

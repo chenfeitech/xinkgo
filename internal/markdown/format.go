@@ -4,6 +4,7 @@
 package markdown
 
 import (
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -210,7 +211,7 @@ type Plan struct {
 // very top of the source: a block anywhere else is not front matter,
 // and one already at the top must not be written twice.
 func FrontMatterPlan(text, template, dateFormat, timeFormat string,
-	now time.Time) Plan {
+	fileName string, now time.Time) Plan {
 	const fence = "---\n"
 	if strings.HasPrefix(text, fence+"\n"+fence) ||
 		strings.HasPrefix(text, "+++\n\n+++") ||
@@ -219,7 +220,7 @@ func FrontMatterPlan(text, template, dateFormat, timeFormat string,
 		return Plan{}
 	}
 	metadata, err := templating.Expand(template, templating.Vars{
-		Title:      noteTitle(text),
+		Title:      noteTitle(text, fileName),
 		Now:        now,
 		DateFormat: dateFormat,
 		TimeFormat: timeFormat,
@@ -243,17 +244,22 @@ func FrontMatterPlan(text, template, dateFormat, timeFormat string,
 		Caret: caret}
 }
 
-// noteTitle is the first heading of the note, or nothing when it has
-// none yet: what {{title}} in a template stands for.
-func noteTitle(text string) string {
-	for _, line := range strings.Split(text, "\n") {
-		trimmed := strings.TrimLeft(line, " \t")
-		if !strings.HasPrefix(trimmed, "# ") {
-			continue
+// noteTitle is how a note is named, as the index names it: its first
+// heading of the first level, else its first heading, else the name of
+// its file. A note whose title is only implied by its filename must
+// still give {{title}} something to stand for.
+func noteTitle(text, fileName string) string {
+	facts := ParseFacts(text)
+	for _, h := range facts.Headings {
+		if h.Level == 1 {
+			return h.Text
 		}
-		return strings.TrimSpace(strings.TrimPrefix(trimmed, "# "))
 	}
-	return ""
+	if len(facts.Headings) > 0 {
+		return facts.Headings[0].Text
+	}
+	base := filepath.Base(fileName)
+	return strings.TrimSuffix(base, filepath.Ext(base))
 }
 
 // Plan is what the button does to a note with the text between selStart
@@ -261,7 +267,7 @@ func noteTitle(text string) string {
 // caret stands in it, which is what makes one button serve both.
 func (f Format) Plan(text string, selStart, selEnd int) Plan {
 	if f == FrontMatter {
-		return FrontMatterPlan(text, "", "", "", time.Time{})
+		return FrontMatterPlan(text, "", "", "", "", time.Time{})
 	}
 	before, after, kind := f.syntax()
 	if selStart > selEnd {
