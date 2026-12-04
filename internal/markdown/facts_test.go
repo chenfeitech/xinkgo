@@ -15,6 +15,24 @@ func tagNames(text string) []string {
 	return out
 }
 
+// TestParseFacts_inlineStyleTagsAreNotFacts checks that the tags the
+// toolbar writes are not read as links or tags of the note: only the
+// words they hold are.
+func TestParseFacts_inlineStyleTagsAreNotFacts(t *testing.T) {
+	text := "see <mark>#kept</mark> and <u>[[b]]</u> and <sub>x</sub>\n"
+	facts := ParseFacts(text)
+	if got := tagNames(text); len(got) != 1 || got[0] != "kept" {
+		t.Errorf("tags = %v, want only kept", got)
+	}
+	if len(facts.WikiLinks) != 1 || facts.WikiLinks[0].Target != "b" {
+		t.Errorf("wiki links = %+v, want b inside the underline",
+			facts.WikiLinks)
+	}
+	if len(facts.Links) != 0 {
+		t.Errorf("links = %+v, want none from the tags", facts.Links)
+	}
+}
+
 // TestParseFacts_headingsWithLevelsAndLines checks the headings of a
 // note: how deep each is, what it says, and where it stands.
 func TestParseFacts_headingsWithLevelsAndLines(t *testing.T) {

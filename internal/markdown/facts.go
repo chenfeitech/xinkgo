@@ -102,7 +102,7 @@ func ParseFacts(text string) DocFacts {
 		if heading, ok := parseHeading(raw, lineNo); ok {
 			facts.Headings = append(facts.Headings, heading)
 		}
-		masked := maskInlineCode(raw)
+		masked := maskInlineStyles(maskInlineCode(raw))
 		collectLinks(masked, lineNo, &facts.Links)
 		collectWikiLinks(masked, lineNo, &facts.WikiLinks)
 		collectTags(masked, lineNo, &facts.Tags)
@@ -184,6 +184,37 @@ func maskInlineCode(line string) string {
 				chars[k] = ' '
 			}
 			break
+		}
+	}
+	return string(chars)
+}
+
+// maskInlineStyles blanks the inline HTML tags the toolbar writes, so a
+// tag's own attributes do not become links or tags of the index. The
+// words inside a pair are kept: they are still part of the note.
+var inlineTags = []string{"mark", "u", "sub"}
+
+func maskInlineStyles(line string) string {
+	chars := []rune(line)
+	for _, name := range inlineTags {
+		for _, tag := range []string{"<" + name + ">", "</" + name + ">"} {
+			runes := []rune(tag)
+			for i := 0; i+len(runes) <= len(chars); i++ {
+				match := true
+				for j := range runes {
+					if chars[i+j] != runes[j] {
+						match = false
+						break
+					}
+				}
+				if !match {
+					continue
+				}
+				for j := range runes {
+					chars[i+j] = ' '
+				}
+				i += len(runes) - 1
+			}
 		}
 	}
 	return string(chars)

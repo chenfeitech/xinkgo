@@ -74,8 +74,20 @@ func (w *Workspace) previewTheme(c *ui.Context) *markdown.Theme {
 		LineHeight:   font.LineHeight,
 		BlockSpacing: spacing(w.Config.Preview.Density),
 		ItemSpacing:  spacing(w.Config.Preview.Density) / 2,
+		// <mark> is the one inline background the preview reads. Its
+		// yellow follows the appearance, as the export's does.
+		Mark: markColor(c.Theme().Dark),
 	}
 	return theme
+}
+
+// markColor is the background of marked text, light or dark as the
+// window is drawn: warm in the light, dimmer under dark text.
+func markColor(dark bool) ui.Color {
+	if dark {
+		return ui.RGBA(250, 204, 21, 0.30)
+	}
+	return ui.RGBA(250, 204, 21, 0.45)
 }
 
 // spacing is how far apart the blocks of the preview stand, in ems: the

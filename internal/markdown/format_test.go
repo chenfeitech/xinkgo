@@ -1,6 +1,9 @@
 package markdown
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 // applied is what an editor does with a plan: the words between the plan's
 // start and end are replaced by its text. The view draws no Apply; it
@@ -52,6 +55,36 @@ func TestPlan_linkAndImagePlaceholders(t *testing.T) {
 	if got := applied("alt",
 		Image.Plan("alt", 0, 3)); got != "![alt](url)" {
 		t.Errorf("image: got %q", got)
+	}
+}
+
+// TestPlan_inlineStylesWrapTheSelection checks the three toolbar
+// buttons that write inline HTML, and that a note with no selection
+// gets a pair of tags with the caret between them.
+func TestPlan_inlineStylesWrapTheSelection(t *testing.T) {
+	for _, one := range []struct {
+		f    Format
+		text string
+		want string
+	}{
+		{Highlight, "<mark>", "a <mark>words</mark> z"},
+		{Underline, "<u>", "a <u>words</u> z"},
+		{Subscript, "<sub>", "a <sub>words</sub> z"},
+	} {
+		got := applied("a words z", one.f.Plan("a words z", 2, 7))
+		if got != one.want {
+			t.Errorf("%d wrapped as %q, want %q", one.f, got,
+				one.want)
+		}
+		p := one.f.Plan("a z", 2, 2)
+		if got := applied("a z", p); !strings.Contains(got,
+			one.text) {
+			t.Errorf("%d with no selection = %q", one.f, got)
+		}
+		if p.Caret <= 2 || p.Caret >= len(applied("a z", p)) {
+			t.Errorf("%d caret = %d, want it inside the tags",
+				one.f, p.Caret)
+		}
 	}
 }
 

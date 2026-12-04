@@ -136,6 +136,9 @@ var base = map[string]string{
 	"strong": `font-weight: 700; color: #1f1f23;`,
 	"em":     `font-style: italic;`,
 	"del":    `text-decoration: line-through; color: #8a8a8a;`,
+	"mark":   `background: #fde68a; color: inherit; padding: .05em .1em; border-radius: 2px;`,
+	"u":      `text-decoration: underline; text-underline-offset: .15em;`,
+	"sub":    `font-size: .75em; line-height: 0; vertical-align: sub;`,
 	"section": `margin-top: 2em; padding-top: 1em;` +
 		` border-top: 1px solid #e4e4e7; font-size: 14px; color: #8a8a8a;`,
 }

@@ -40,6 +40,23 @@ func TestArticle_everyPartCarriesItsOwnLook(t *testing.T) {
 	}
 }
 
+// TestArticle_inlineStylesCarryTheirLook checks that the editor of
+// WeChat is given the same three tags the preview reads, each with the
+// look of the chosen style written into it.
+func TestArticle_inlineStylesCarryTheirLook(t *testing.T) {
+	got := article(t, "a <mark>lit</mark> b <u>under</u> "+
+		"c <sub>low</sub>", Ink, Options{})
+	for _, want := range []string{
+		"<mark style=", "<u style=", "<sub style=",
+		"background: #fde68a", "text-decoration: underline",
+		"vertical-align: sub",
+	} {
+		if !strings.Contains(got, want) {
+			t.Errorf("the article has no %q in it:\n%s", want, got)
+		}
+	}
+}
+
 // TestArticle_aPartInsideAnotherIsSetOutAsThatOneIs checks that a style
 // may say of a part inside another what it does not say of the part at
 // large: a paragraph in a quote stands as a quote's paragraphs do.

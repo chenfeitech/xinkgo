@@ -20,6 +20,9 @@ const (
 	Italic
 	Strikethrough
 	InlineCode
+	Highlight
+	Underline
+	Subscript
 	FormatHeading
 	BulletList
 	NumberedList
@@ -35,7 +38,8 @@ const (
 // Groups are the buttons as they stand in the toolbar: what goes around
 // what is selected, what a line begins with, and what is put in whole.
 var Groups = [][]Format{
-	{Bold, Italic, Strikethrough, InlineCode},
+	{Bold, Italic, Strikethrough, InlineCode, Highlight, Underline,
+		Subscript},
 	{FormatHeading, BulletList, NumberedList, TaskList, Quote, CodeBlock},
 	{FormatLink, Image, Table, HorizontalRule},
 }
@@ -64,6 +68,12 @@ func (f Format) Label() string {
 		return locale.FormatStrikethrough()
 	case InlineCode:
 		return locale.FormatInlineCode()
+	case Highlight:
+		return locale.FormatHighlight()
+	case Underline:
+		return locale.FormatUnderline()
+	case Subscript:
+		return locale.FormatSubscript()
 	case FormatHeading:
 		return locale.FormatHeading()
 	case BulletList:
@@ -98,6 +108,12 @@ func (f Format) Desc() string {
 		return locale.FormatStrikethroughDesc()
 	case InlineCode:
 		return locale.FormatInlineCodeDesc()
+	case Highlight:
+		return locale.FormatHighlightDesc()
+	case Underline:
+		return locale.FormatUnderlineDesc()
+	case Subscript:
+		return locale.FormatSubscriptDesc()
 	case FormatHeading:
 		return locale.FormatHeadingDesc()
 	case BulletList:
@@ -141,6 +157,12 @@ func (f Format) syntax() (before, after string, kind int) {
 		return "~~", "~~", surround
 	case InlineCode:
 		return "`", "`", surround
+	case Highlight:
+		return "<mark>", "</mark>", surround
+	case Underline:
+		return "<u>", "</u>", surround
+	case Subscript:
+		return "<sub>", "</sub>", surround
 	case FormatLink:
 		return "[", "](url)", surround
 	case Image:

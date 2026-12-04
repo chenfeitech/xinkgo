@@ -1,9 +1,18 @@
 # Markdown 行内样式扩展调研（MyGo 0.10.0 基线）
 
-日期：2026-11-10，2026-11-18 按 0.10.0 复核。状态：**调研结论，未实现**。
+日期：2026-11-10，2026-11-18 按 0.10.0 复核，2026-12-04 按 0.11.1 复核。
+状态：**调研结论；白名单内的三种样式已落地，任意行内样式仍未实现**。
 基线：Xinkgo 0.1.2 + MyGo v0.10.0（[0.8.3 升级评估](mygo-0.8.3-upgrade.md)、
 [0.10.0 升级评估](mygo-0.10.0-upgrade.md)）。问题：现有 Markdown 能否支持
 背景色、字体颜色、临时字体大小等扩展语法。
+
+2026-12-04 复核：升级到 v0.11.1 后，`InlineKind`、`spanStyle` 与
+`inlineHTML` 的标签/属性白名单仍与 0.10.0 一致，没有新的行内样式节点或
+通用 span 钩子；新增的是 `ExtFrontmatter` / `EnableFrontmatter`、
+`Options.LinkColor`、`Theme.InlineCodeSize`、`ui.Span.Stroke`。因此本轮
+Xinkgo 只落地白名单内三链路一致的 `<mark>` / `<u>` / `<sub>` 三个按钮
+（以及 front matter 折叠），字体颜色、多色背景与临时字号仍按本文方案 D
+等上游支持。
 
 ## 1 结论先行
 

@@ -28,6 +28,11 @@ var (
 	iconCodeBlock = svgIcon(`<path d="m10 9-3 3 3 3"/><path d="m14 15 3-3-3-3"/><rect x="3" y="3" width="18" height="18" rx="2"/>`)
 	iconLink      = svgIcon(`<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>`)
 	iconRule      = svgIcon(`<path d="M5 12h14"/>`)
+	// A highlighter, an underlined U and a subscript 2: the inline
+	// HTML the preview, export and WeChat all read the same way.
+	iconHighlight = svgIcon(`<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>`)
+	iconUnderline = svgIcon(`<path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/>`)
+	iconSubscript = svgIcon(`<path d="M4 5l6 8"/><path d="M4 13l6-8"/><path d="M16 20h4a1.5 1.5 0 0 0 0-3h-4v-3h4"/>`)
 	// The two panes given the whole window: a frame with the pane that
 	// takes it, and an arrow saying which way it grows. Their shapes are
 	// Lucide's "maximize" and "minimize", turned to say which pane.
@@ -107,6 +112,12 @@ func formatIcon(f xmd.Format) *ui.SVG {
 		return iconStrike
 	case xmd.InlineCode:
 		return iconCode
+	case xmd.Highlight:
+		return iconHighlight
+	case xmd.Underline:
+		return iconUnderline
+	case xmd.Subscript:
+		return iconSubscript
 	case xmd.FormatHeading:
 		return iconHeading
 	case xmd.BulletList:

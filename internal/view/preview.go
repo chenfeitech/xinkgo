@@ -247,6 +247,9 @@ func (w *Workspace) markdownOptions(
 		Theme:  w.previewTheme(c),
 		OnLink: func(url string) { w.openLink(url, path) },
 	}
+	// MyGo 0.11 reads a note's opening YAML/TOML front matter as a
+	// collapsible block; the editor still holds the same source.
+	opts.EnableFrontmatter()
 	// Pictures come from the note's own folder, unless the user has
 	// asked for none of them.
 	if w.Config.Preview.ImageDisplay != config.ImageHidden {

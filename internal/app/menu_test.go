@@ -53,6 +53,29 @@ func TestMainMenu_theWayOutOfANoteIsInTheFileMenu(t *testing.T) {
 	}
 }
 
+// TestMainMenu_theInlineStyleButtonsAreOffered checks the Format menu
+// says what the three new toolbar buttons do, and that a key the user
+// has bound to one is the accelerator it shows.
+func TestMainMenu_theInlineStyleButtonsAreOffered(t *testing.T) {
+	m := mainMenu(keymap.Resolve(map[string]string{
+		"FormatHighlight": "cmd-shift-h",
+	}), vault.Registry{})
+	for _, label := range []string{
+		locale.MenuHighlight(), locale.MenuUnderline(),
+		locale.MenuSubscript(),
+	} {
+		it, ok := itemIn(m, "Format", label)
+		if !ok {
+			t.Errorf("the Format menu has no %q", label)
+			continue
+		}
+		if label == locale.MenuHighlight() &&
+			it.Accelerator != "CmdOrCtrl+Shift+H" {
+			t.Errorf("highlight accelerator = %q", it.Accelerator)
+		}
+	}
+}
+
 // TestMainMenu_theSettingsStandInOneMenu checks the way to the settings a
 // user is given: one menu carries them, and not two — the
 // application's own menu, as on macOS, or the File menu's item, which is

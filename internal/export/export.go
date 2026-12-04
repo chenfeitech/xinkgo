@@ -279,6 +279,9 @@ blockquote {
   color: var(--muted);
 }
 code, pre, kbd { font-family: %s; }
+mark { background: #fde68a; color: inherit; padding: .05em .1em; border-radius: 2px; }
+u { text-decoration: underline; text-underline-offset: .15em; }
+sub { font-size: .75em; line-height: 0; vertical-align: sub; }
 :not(pre) > code {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: 3px; padding: .1em .3em; font-size: .9em;

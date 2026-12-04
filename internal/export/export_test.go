@@ -43,6 +43,23 @@ func TestHTML_theWordsOfTheNote(t *testing.T) {
 	}
 }
 
+// TestHTML_inlineStylesKeepTheirTags checks that the three tags the
+// toolbar writes are still tags in the page, and that the page gives
+// them the look the preview does.
+func TestHTML_inlineStylesKeepTheirTags(t *testing.T) {
+	page := page(t, "a <mark>lit</mark> b <u>under</u> c <sub>low</sub>",
+		Options{})
+	for _, want := range []string{"<mark>lit</mark>",
+		"<u>under</u>", "<sub>low</sub>",
+		"mark { background:", "u { text-decoration:",
+		"sub { font-size:",
+	} {
+		if !strings.Contains(page, want) {
+			t.Errorf("the page does not say %q", want)
+		}
+	}
+}
+
 // TestHTML_thePageStandsOnItsOwn checks that it is a document and not a
 // piece of one: it says how it is written, what the note is called, and
 // how it is to look when it is put on paper.

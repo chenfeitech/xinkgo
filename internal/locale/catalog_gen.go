@@ -334,6 +334,36 @@ func (msgs Messages) MenuInlineCode() string {
 	return Catalog.Format(msgs.locale, "menuInlineCode", nil)
 }
 
+// MenuHighlight says "Highlight"
+// in the language the app shows.
+func MenuHighlight() string { return In(i18n.Locale()).MenuHighlight() }
+
+// MenuHighlight says "Highlight"
+// in the language of msgs.
+func (msgs Messages) MenuHighlight() string {
+	return Catalog.Format(msgs.locale, "menuHighlight", nil)
+}
+
+// MenuUnderline says "Underline"
+// in the language the app shows.
+func MenuUnderline() string { return In(i18n.Locale()).MenuUnderline() }
+
+// MenuUnderline says "Underline"
+// in the language of msgs.
+func (msgs Messages) MenuUnderline() string {
+	return Catalog.Format(msgs.locale, "menuUnderline", nil)
+}
+
+// MenuSubscript says "Subscript"
+// in the language the app shows.
+func MenuSubscript() string { return In(i18n.Locale()).MenuSubscript() }
+
+// MenuSubscript says "Subscript"
+// in the language of msgs.
+func (msgs Messages) MenuSubscript() string {
+	return Catalog.Format(msgs.locale, "menuSubscript", nil)
+}
+
 // MenuLink says "Link"
 // in the language the app shows.
 func MenuLink() string { return In(i18n.Locale()).MenuLink() }
@@ -5768,6 +5798,66 @@ func FormatInlineCodeDesc() string { return In(i18n.Locale()).FormatInlineCodeDe
 // in the language of msgs.
 func (msgs Messages) FormatInlineCodeDesc() string {
 	return Catalog.Format(msgs.locale, "formatInlineCodeDesc", nil)
+}
+
+// FormatHighlight says "H"
+// in the language the app shows.
+func FormatHighlight() string { return In(i18n.Locale()).FormatHighlight() }
+
+// FormatHighlight says "H"
+// in the language of msgs.
+func (msgs Messages) FormatHighlight() string {
+	return Catalog.Format(msgs.locale, "formatHighlight", nil)
+}
+
+// FormatHighlightDesc says "Highlight: wrap what is selected, or put in the <mark> tags"
+// in the language the app shows.
+func FormatHighlightDesc() string { return In(i18n.Locale()).FormatHighlightDesc() }
+
+// FormatHighlightDesc says "Highlight: wrap what is selected, or put in the <mark> tags"
+// in the language of msgs.
+func (msgs Messages) FormatHighlightDesc() string {
+	return Catalog.Format(msgs.locale, "formatHighlightDesc", nil)
+}
+
+// FormatUnderline says "U"
+// in the language the app shows.
+func FormatUnderline() string { return In(i18n.Locale()).FormatUnderline() }
+
+// FormatUnderline says "U"
+// in the language of msgs.
+func (msgs Messages) FormatUnderline() string {
+	return Catalog.Format(msgs.locale, "formatUnderline", nil)
+}
+
+// FormatUnderlineDesc says "Underline: wrap what is selected, or put in the <u> tags"
+// in the language the app shows.
+func FormatUnderlineDesc() string { return In(i18n.Locale()).FormatUnderlineDesc() }
+
+// FormatUnderlineDesc says "Underline: wrap what is selected, or put in the <u> tags"
+// in the language of msgs.
+func (msgs Messages) FormatUnderlineDesc() string {
+	return Catalog.Format(msgs.locale, "formatUnderlineDesc", nil)
+}
+
+// FormatSubscript says "₂"
+// in the language the app shows.
+func FormatSubscript() string { return In(i18n.Locale()).FormatSubscript() }
+
+// FormatSubscript says "₂"
+// in the language of msgs.
+func (msgs Messages) FormatSubscript() string {
+	return Catalog.Format(msgs.locale, "formatSubscript", nil)
+}
+
+// FormatSubscriptDesc says "Subscript: wrap what is selected, or put in the <sub> tags"
+// in the language the app shows.
+func FormatSubscriptDesc() string { return In(i18n.Locale()).FormatSubscriptDesc() }
+
+// FormatSubscriptDesc says "Subscript: wrap what is selected, or put in the <sub> tags"
+// in the language of msgs.
+func (msgs Messages) FormatSubscriptDesc() string {
+	return Catalog.Format(msgs.locale, "formatSubscriptDesc", nil)
 }
 
 // FormatHeading says "Heading"
