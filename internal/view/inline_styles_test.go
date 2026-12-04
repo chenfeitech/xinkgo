@@ -33,6 +33,34 @@ func TestMarkdownOptions_frontmatterIsEnabled(t *testing.T) {
 	}
 }
 
+// TestFrontMatterButton_writesWhatThePreviewFolds checks the whole loop:
+// what the button inserts is the exact source the parser reads as a
+// front matter block, and the HTML chains leave the metadata out.
+func TestFrontMatterButton_writesWhatThePreviewFolds(t *testing.T) {
+	text := "# a note\n"
+	p := xmd.FrontMatter.Plan(text, 0, 0)
+	src := text[:p.Start] + p.Text + text[p.End:]
+	var o markdown.Options
+	o.EnableFrontmatter()
+	d := parser.New(o.Extensions)
+	d.Set(src)
+	if d.Block(1).Kind != parser.Frontmatter {
+		t.Fatalf("%q was not read as front matter", src)
+	}
+	if html := d.HTML(); strings.Contains(html, "---") {
+		t.Errorf("the fences leaked into the article: %q", html)
+	}
+	w := NewWorkspace(config.Default())
+	tester := ui.NewTester(func(c *ui.Context) {
+		markdown.View(c, src, w.markdownOptions(c, "a.md"))
+	}, 800, 300)
+	tester.Frame()
+	if !tester.HasText("Front matter") || !tester.HasText("a note") {
+		t.Errorf("the preview lost the block or the note: %v",
+			tester.Texts())
+	}
+}
+
 // TestPreview_inlineStylesAreNotShownAsTags checks the three links of
 // the styled note at once: the native preview, the HTML export and the
 // WeChat article must not show the tags as words.
@@ -92,5 +120,37 @@ func TestToolbar_inlineStyleButtonsWriteTheirTags(t *testing.T) {
 		if got := n.Editor.Buffer.String(); got != one.want {
 			t.Errorf("%d wrote %q, want %q", one.f, got, one.want)
 		}
+	}
+}
+
+// TestToolbar_frontMatterButtonPutsOneBlockAtTheTop checks the press of
+// the new button in a real editor: the fences are written above the
+// note, not at the caret, and a second press leaves the note alone.
+func TestToolbar_frontMatterButtonPutsOneBlockAtTheTop(t *testing.T) {
+	_, a, _ := vaultWithNotes(t)
+	w := NewWorkspace(config.Default())
+	n, err := w.Tabs.Open(a)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n.Editor.Buffer.Set("# a note\n")
+	n.Editor.Select(2, 2)
+	w.Layout.Left, w.Layout.Right = 0, 0
+	tester := ui.NewTester(w.View, 1100, 400)
+	tester.Frame()
+	if err := tester.Click(xmd.FrontMatter.Label()); err != nil {
+		t.Fatalf("the front matter button could not be pressed: %v "+
+			"(texts %v)", err, tester.Texts())
+	}
+	want := "---\n\n---\n\n# a note\n"
+	if got := n.Editor.Buffer.String(); got != want {
+		t.Fatalf("note = %q, want %q", got, want)
+	}
+	tester.Frame()
+	if err := tester.Click(xmd.FrontMatter.Label()); err != nil {
+		t.Fatalf("the front matter button disappeared: %v", err)
+	}
+	if got := n.Editor.Buffer.String(); got != want {
+		t.Fatalf("a second press wrote %q", got)
 	}
 }

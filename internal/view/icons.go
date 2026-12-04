@@ -33,6 +33,8 @@ var (
 	iconHighlight = svgIcon(`<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>`)
 	iconUnderline = svgIcon(`<path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/>`)
 	iconSubscript = svgIcon(`<path d="M4 5l6 8"/><path d="M4 13l6-8"/><path d="M16 20h4a1.5 1.5 0 0 0 0-3h-4v-3h4"/>`)
+	// A page whose top band folds up: the front matter of a note.
+	iconFrontMatter = svgIcon(`<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m8 6 2-2 2 2"/>`)
 	// The two panes given the whole window: a frame with the pane that
 	// takes it, and an arrow saying which way it grows. Their shapes are
 	// Lucide's "maximize" and "minimize", turned to say which pane.
@@ -118,6 +120,8 @@ func formatIcon(f xmd.Format) *ui.SVG {
 		return iconUnderline
 	case xmd.Subscript:
 		return iconSubscript
+	case xmd.FrontMatter:
+		return iconFrontMatter
 	case xmd.FormatHeading:
 		return iconHeading
 	case xmd.BulletList:

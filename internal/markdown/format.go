@@ -33,6 +33,7 @@ const (
 	Image
 	Table
 	HorizontalRule
+	FrontMatter
 )
 
 // Groups are the buttons as they stand in the toolbar: what goes around
@@ -41,7 +42,7 @@ var Groups = [][]Format{
 	{Bold, Italic, Strikethrough, InlineCode, Highlight, Underline,
 		Subscript},
 	{FormatHeading, BulletList, NumberedList, TaskList, Quote, CodeBlock},
-	{FormatLink, Image, Table, HorizontalRule},
+	{FormatLink, Image, Table, HorizontalRule, FrontMatter},
 }
 
 // Formats are the buttons, in the order they are shown.
@@ -92,6 +93,8 @@ func (f Format) Label() string {
 		return locale.FormatImage()
 	case Table:
 		return locale.FormatTable()
+	case FrontMatter:
+		return locale.FormatFrontMatter()
 	default:
 		return locale.FormatRule()
 	}
@@ -132,6 +135,8 @@ func (f Format) Desc() string {
 		return locale.FormatImageDesc()
 	case Table:
 		return locale.FormatTableDesc()
+	case FrontMatter:
+		return locale.FormatFrontMatterDesc()
 	default:
 		return locale.FormatRuleDesc()
 	}
@@ -195,10 +200,31 @@ type Plan struct {
 	Caret int
 }
 
+// FrontMatterPlan is the front matter a note is given when the button is
+// pressed. It belongs at the very top of the source: a block anywhere
+// else is not front matter, and one already at the top must not be
+// written twice. The caret stands on the first line a user would fill in.
+func FrontMatterPlan(text string) Plan {
+	const fence = "---\n"
+	if strings.HasPrefix(text, fence+"\n"+fence) ||
+		strings.HasPrefix(text, "+++\n\n+++") {
+		return Plan{}
+	}
+	inserted := fence + "\n" + fence
+	if text != "" {
+		inserted += "\n"
+	}
+	return Plan{Start: 0, End: 0, Text: inserted,
+		Caret: len(fence)}
+}
+
 // Plan is what the button does to a note with the text between selStart
 // and selEnd selected: the same plan whether text is selected or only a
 // caret stands in it, which is what makes one button serve both.
 func (f Format) Plan(text string, selStart, selEnd int) Plan {
+	if f == FrontMatter {
+		return FrontMatterPlan(text)
+	}
 	before, after, kind := f.syntax()
 	if selStart > selEnd {
 		selStart, selEnd = selEnd, selStart

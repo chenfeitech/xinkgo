@@ -53,7 +53,7 @@
 | 编辑区左右留白（可配置） | ✅ | `internal/view/geom/geom.go` `EditorPadLeft`、`EditorPadRight` | 默认 26，范围 4–64；正文到左右边缘等距 |
 | 编辑区右边距（可配置） | ✅ | `internal/config/config.go` `MarginRight`、`internal/view/geom/geom.go` `EditorMarginRight` | 默认 0，范围 0–120；在左右留白之外只给右边再加一段；换行按整字算，故实际比设定值少半个字符上下 |
 | 编辑区滚动条 | ✅ | `internal/view/panes.go` `editorTheme` | 常态不画：笔记用一份自己的主题，把滚动条设为透明；指针移上去才显形，不再遮住正文 |
-| 格式工具栏 | ✅ | `internal/view/bars.go:203` `toolbar` | 17 个按钮（xink 13 个 + 行内代码 + 高亮 / 下划线 / 下标）；后三者写 `<mark>` / `<u>` / `<sub>`，预览、HTML 导出与公众号三条链路同款 |
+| 格式工具栏 | ✅ | `internal/view/bars.go:203` `toolbar` | 18 个按钮（xink 13 个 + 行内代码 + 高亮 / 下划线 / 下标 + Front matter）；样式三者写 `<mark>` / `<u>` / `<sub>`，预览、HTML 导出与公众号三条链路同款 |
 | 格式快捷键 | ✅ | `internal/app/menu.go` `Format`、`internal/view/panes.go:217` | |
 | 编辑区语法高亮 | ✅ | `internal/view/tabs.go`、`internal/textfile` | md / html / js / css / scss / vue / mjs / json / yaml / toml / Makefile / Dockerfile 等，按 MyGo 语言表 |
 | **编辑区 Markdown 装饰**（行首标记淡化、链接文字着色） | ❌ | — | xink 有，xinkgo 未做 |
@@ -64,7 +64,7 @@
 | 功能点 | 状态 | 实现位置 | 说明 |
 |---|---|---|---|
 | Markdown 渲染 | ✅ | `internal/view/preview.go:22` `previewPanel` | 用 MyGo `ui/markdown`，能力由框架决定 |
-| Front matter 折叠 | ✅ | `internal/view/preview.go` `markdownOptions` | MyGo 0.11.1 的 `EnableFrontmatter()`：笔记顶部 YAML/TOML 折叠为「Front matter」块，编辑器源码不变 |
+| Front matter 折叠 | ✅ | `internal/view/preview.go` `markdownOptions`、`internal/markdown/format.go` `FrontMatterPlan` | MyGo 0.11.1 的 `EnableFrontmatter()`：笔记顶部 YAML/TOML 折叠为「Front matter」块；工具栏按钮在顶部插入 `---` 空块且已有块时不重复，编辑器源码不变 |
 | 非 Markdown 文本源码预览 | ✅ | `internal/view/preview.go` `previewText`、`internal/textfile` `Fence` | HTML/JS/CSS/Makefile/.env/LICENSE 等按 fenced code block 显示，按语言着色，不执行 HTML/JS |
 | 本地图片内联 | ✅ | `internal/view/preview.go:231` `markdownOptions` | `FileImages` 按目录解析，非 data URL |
 | 图片缓存 | ➖ | 框架内 | 无自研指纹缓存，无 5MB 上限 |

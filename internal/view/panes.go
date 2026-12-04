@@ -243,6 +243,9 @@ func (w *Workspace) Format(f xmd.Format) {
 	ed := n.Editor
 	sel := ed.Selection()
 	p := f.Plan(ed.Buffer.String(), sel.Anchor, sel.Head)
+	if p.Text == "" {
+		return // a front matter block already at the top
+	}
 	ed.Select(p.Start, p.End)
 	ed.Insert(p.Text)
 	ed.Select(p.Caret, p.Caret)

@@ -88,6 +88,33 @@ func TestPlan_inlineStylesWrapTheSelection(t *testing.T) {
 	}
 }
 
+// TestFrontMatterPlan_putsOneBlockAtTheTop checks the front matter
+// button: it writes a closed pair of fences before the note, leaves the
+// caret on the line to fill in, and does not put a second block in.
+func TestFrontMatterPlan_putsOneBlockAtTheTop(t *testing.T) {
+	text := "# a note\n"
+	p := FrontMatter.Plan(text, 4, 4)
+	want := "---\n\n---\n\n# a note\n"
+	if got := applied(text, p); got != want {
+		t.Fatalf("note = %q, want %q", got, want)
+	}
+	if p.Caret != len("---\n") {
+		t.Errorf("caret = %d, want it on the first metadata line",
+			p.Caret)
+	}
+	if got := applied("---\n\n---\n\n# a note\n",
+		FrontMatter.Plan("---\n\n---\n\n# a note\n", 0, 0)); got !=
+		"---\n\n---\n\n# a note\n" {
+		t.Errorf("a second front matter was written: %q", got)
+	}
+	// An empty note gets the block and nothing more: the blank line
+	// between the fences is where the caret waits.
+	if got := applied("", FrontMatter.Plan("", 0, 0)); got !=
+		"---\n\n---\n" {
+		t.Errorf("empty note = %q", got)
+	}
+}
+
 // TestPlan_blockAtTheStartOfALine checks a line's beginning: no break is
 // added when the caret is already there.
 func TestPlan_blockAtTheStartOfALine(t *testing.T) {

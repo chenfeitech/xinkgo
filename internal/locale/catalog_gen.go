@@ -364,6 +364,16 @@ func (msgs Messages) MenuSubscript() string {
 	return Catalog.Format(msgs.locale, "menuSubscript", nil)
 }
 
+// MenuFrontMatter says "Insert Front matter"
+// in the language the app shows.
+func MenuFrontMatter() string { return In(i18n.Locale()).MenuFrontMatter() }
+
+// MenuFrontMatter says "Insert Front matter"
+// in the language of msgs.
+func (msgs Messages) MenuFrontMatter() string {
+	return Catalog.Format(msgs.locale, "menuFrontMatter", nil)
+}
+
 // MenuLink says "Link"
 // in the language the app shows.
 func MenuLink() string { return In(i18n.Locale()).MenuLink() }
@@ -5858,6 +5868,26 @@ func FormatSubscriptDesc() string { return In(i18n.Locale()).FormatSubscriptDesc
 // in the language of msgs.
 func (msgs Messages) FormatSubscriptDesc() string {
 	return Catalog.Format(msgs.locale, "formatSubscriptDesc", nil)
+}
+
+// FormatFrontMatter says "FM"
+// in the language the app shows.
+func FormatFrontMatter() string { return In(i18n.Locale()).FormatFrontMatter() }
+
+// FormatFrontMatter says "FM"
+// in the language of msgs.
+func (msgs Messages) FormatFrontMatter() string {
+	return Catalog.Format(msgs.locale, "formatFrontMatter", nil)
+}
+
+// FormatFrontMatterDesc says "Front matter: put a collapsible YAML block at the top of the note"
+// in the language the app shows.
+func FormatFrontMatterDesc() string { return In(i18n.Locale()).FormatFrontMatterDesc() }
+
+// FormatFrontMatterDesc says "Front matter: put a collapsible YAML block at the top of the note"
+// in the language of msgs.
+func (msgs Messages) FormatFrontMatterDesc() string {
+	return Catalog.Format(msgs.locale, "formatFrontMatterDesc", nil)
 }
 
 // FormatHeading says "Heading"

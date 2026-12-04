@@ -62,6 +62,8 @@ var Bindings = []Binding{
 		"包裹选中文本为下划线", "", ""},
 	{"FormatSubscript", "editor.keymap.FormatSubscript", "下标",
 		"包裹选中文本为下标", "", ""},
+	{"FormatFrontMatter", "editor.keymap.FormatFrontMatter", "插入 Front matter",
+		"在笔记顶部插入可折叠的 Front matter 块", "", ""},
 	{"FormatLink", "editor.keymap.FormatLink", "链接",
 		"把选中文本变成链接", "cmd-k", ""},
 	{"ToggleTheme", "editor.keymap.ToggleTheme", "切换明暗主题",

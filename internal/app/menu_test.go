@@ -62,7 +62,7 @@ func TestMainMenu_theInlineStyleButtonsAreOffered(t *testing.T) {
 	}), vault.Registry{})
 	for _, label := range []string{
 		locale.MenuHighlight(), locale.MenuUnderline(),
-		locale.MenuSubscript(),
+		locale.MenuSubscript(), locale.MenuFrontMatter(),
 	} {
 		it, ok := itemIn(m, "Format", label)
 		if !ok {
