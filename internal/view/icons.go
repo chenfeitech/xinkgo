@@ -85,6 +85,14 @@ var (
 	IconDailyNote       = svgIcon(`<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/>`)
 	IconTemplate        = svgIcon(`<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>`)
 	IconGlobe           = svgIcon(`<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>`)
+
+	// The three drawers of the rail: the lines of a note's outline, an
+	// arrow pointing back at the note, and a tag. Their shapes are
+	// Lucide's "list-tree", "arrow-left-right" and "tag", as the
+	// toolbar's are.
+	IconDrawerOutline = svgIcon(`<path d="M21 12h-8"/><path d="M21 6H11"/><path d="M21 18h-8"/><path d="M3 6v6c0 1.1.9 2 2 2h4"/><path d="M3 12v6"/>`)
+	IconDrawerLinks   = svgIcon(`<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>`)
+	IconDrawerTags    = svgIcon(`<path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.434 0l6.568-6.568a2.426 2.426 0 0 0 0-3.434z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/>`)
 )
 
 // pluginIcon resolves an icon name a plugin put on the ribbon. Built-in

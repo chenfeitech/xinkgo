@@ -136,7 +136,7 @@ func TestWechat_theRailHangsBelowTheCornerOfThePane(t *testing.T) {
 	if !ok {
 		t.Fatal("the style button is not drawn")
 	}
-	drawer, ok := te.Find(drawerOutlineMark)
+	drawer, ok := te.Find(locale.DrawerOutlineLabel())
 	if !ok {
 		t.Fatal("the rail's outline button is not drawn")
 	}

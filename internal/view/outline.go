@@ -30,15 +30,6 @@ const (
 	railButtonsTop float32 = 34
 )
 
-// How the buttons of the rail are marked, each one a character that says
-// what it opens: the headings of the note, who points at it, and what it
-// is tagged with.
-const (
-	drawerOutlineMark = "◫"
-	drawerLinksMark   = "⇄"
-	drawerTagsMark    = "＃"
-)
-
 // How a link in the drawer says which line of which note it goes to, and
 // which tag it opens. Each is a scheme of its own, so that a click on it
 // is known for what it is, and is not taken for a page on the web nor
@@ -83,15 +74,15 @@ func (w *Workspace) rail(c *ui.Context) {
 		ui.Column(c).Width(geom.RailWidth).
 			Padding(railButtonsTop, 0).Children(func() {
 			if w.coreOn(CoreOutline) {
-				w.railButton(c, drawerOutline, drawerOutlineMark,
+				w.railButton(c, drawerOutline, IconDrawerOutline,
 					locale.DrawerOutlineLabel())
 			}
 			if w.coreOn(CoreBacklinks) {
-				w.railButton(c, drawerLinks, drawerLinksMark,
+				w.railButton(c, drawerLinks, IconDrawerLinks,
 					locale.DrawerLinksLabel())
 			}
 			if w.coreOn(CoreTagPane) {
-				w.railButton(c, drawerTags, drawerTagsMark,
+				w.railButton(c, drawerTags, IconDrawerTags,
 					locale.DrawerTagsLabel())
 			}
 			// The two panes given the whole window: they stand on the
@@ -127,10 +118,13 @@ func (w *Workspace) drawerOn() bool {
 // it when pressed again, for a panel that is wanted for a moment is
 // wanted to go away as easily.
 func (w *Workspace) railButton(
-	c *ui.Context, drawer, mark, label string,
+	c *ui.Context, drawer string, icon *ui.SVG, label string,
 ) {
-	button := ui.Button(c.Key("rail-"+drawer), mark).
+	button := ui.Button(c.Key("rail-"+drawer), "").
 		Label(label).Tooltip(label)
+	button.Children(func() {
+		ui.Icon(c, icon).Size(iconSize, iconSize)
+	})
 	if w.mode.Drawer == drawer {
 		button.Selected(true)
 	}

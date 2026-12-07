@@ -25,6 +25,41 @@ func railOf(t *testing.T, width, preview float32, drawer string) ui.Rect {
 	return r
 }
 
+// TestRailView_aButtonIsAPicture checks that the buttons of the rail are
+// drawn as pictures: no character of the UI font stands for a drawer, for
+// a system font need not have the ones they once used.
+func TestRailView_aButtonIsAPicture(t *testing.T) {
+	w, _ := workspaceShown(t)
+	tt := ui.NewTester(w.View, 1000, 600)
+	for _, one := range []struct {
+		label string
+		icon  *ui.SVG
+	}{
+		{locale.DrawerOutlineLabel(), IconDrawerOutline},
+		{locale.DrawerLinksLabel(), IconDrawerLinks},
+		{locale.DrawerTagsLabel(), IconDrawerTags},
+	} {
+		button, ok := tt.Find(one.label)
+		if !ok {
+			t.Fatalf("no rail button for %q", one.label)
+		}
+		if button.W > 3*iconSize {
+			t.Errorf("the button %q is %v wide, want no more than %v",
+				one.label, button.W, 3*iconSize)
+		}
+		if one.icon == nil {
+			t.Errorf("the button %q has no picture", one.label)
+		}
+	}
+	for _, text := range tt.Texts() {
+		for _, mark := range []string{"◫", "⇄", "＃"} {
+			if strings.Contains(text, mark) {
+				t.Errorf("the rail still draws %q as text", mark)
+			}
+		}
+	}
+}
+
 // TestRailView_theRailStandsAtTheWindowEdge checks where the buttons hang:
 // at the right edge of the window, and not at the right end of the note,
 // which is where the preview begins.
