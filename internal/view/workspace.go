@@ -8,6 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/editor"
+	"github.com/egoist/mygo/ui/markdown"
 	"github.com/helightxu/xinkgo/internal/ai"
 	"github.com/helightxu/xinkgo/internal/config"
 	"github.com/helightxu/xinkgo/internal/highlight"
@@ -207,6 +208,16 @@ type Workspace struct {
 	// links against has changed, rather than on every frame.
 	previewCache previewTextCache
 	wordsCache   wordCountCache
+	// images reads the pictures a note names from its own folder, off
+	// the main thread. One reader serves the notes of a folder; a note
+	// in another folder gets another.
+	imageDir string
+	images   *imageSources
+	// imageOptions are the Markdown views' own Options, which MyGo
+	// keeps from frame to frame so a loaded picture stays loaded. Notes
+	// of one folder share one, as they do the reader of its pictures;
+	// the pictures setting decides whether that view loads any at all.
+	imageOptions map[imageKey]*markdown.Options
 
 	// scroll is what the note and the preview follow each other by: one
 	// is scrolled by the user, and the other is brought to it.

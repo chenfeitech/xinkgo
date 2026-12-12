@@ -243,19 +243,53 @@ func (w *Workspace) previewTextOfFile(n *OpenNote) string {
 func (w *Workspace) markdownOptions(
 	c *ui.Context, path string,
 ) *markdown.Options {
-	opts := &markdown.Options{
-		Theme:  w.previewTheme(c),
-		OnLink: func(url string) { w.openLink(url, path) },
+	// The view keeps its Options from frame to frame, including the
+	// pictures it has loaded. A copy made each frame would ask for the
+	// picture again and again, never keeping its answer.
+	key := imageKey{
+		dir:    filepath.Dir(path),
+		hidden: w.Config.Preview.ImageDisplay == config.ImageHidden,
 	}
-	// MyGo 0.11 reads a note's opening YAML/TOML front matter as a
-	// collapsible block; the editor still holds the same source.
-	opts.EnableFrontmatter()
-	// Pictures come from the note's own folder, unless the user has
-	// asked for none of them.
-	if w.Config.Preview.ImageDisplay != config.ImageHidden {
-		opts.LoadImage = markdown.FileImages(filepath.Dir(path))
+	o := w.imageOptions[key]
+	if o == nil {
+		o = &markdown.Options{LoadImage: w.imageOf(key.dir).LoadImage}
+		// MyGo 0.11 reads a note's opening YAML/TOML front matter as a
+		// collapsible block; the editor still holds the same source.
+		o.EnableFrontmatter()
+		// With pictures hidden, the note's own words stand in their
+		// place.
+		if key.hidden {
+			o.LoadImage = nil
+		}
+		if w.imageOptions == nil {
+			w.imageOptions = map[imageKey]*markdown.Options{}
+		}
+		w.imageOptions[key] = o
 	}
-	return opts
+	// The Options themselves, not a copy: they hold a sync.Map of the
+	// pictures the view has loaded, which a copy would quietly leave
+	// behind. Only the frame's own look and the click of a link change.
+	o.Theme = w.previewTheme(c)
+	o.OnLink = func(url string) { w.openLink(url, path) }
+	return o
+}
+
+// imageKey is the identity of one Markdown view's Options: the note's
+// folder decides where its pictures are read from, and the setting says
+// whether that view loads any at all.
+type imageKey struct {
+	dir    string
+	hidden bool
+}
+
+// imageOf is the pictures read for notes of dir, kept while the vault's
+// folder is the same. An image's own cache lives in the Options MyGo
+// keeps with the view; this is only the reader of the files on disk.
+func (w *Workspace) imageOf(dir string) *imageSources {
+	if w.imageDir != dir || w.images == nil {
+		w.imageDir, w.images = dir, newImageSources(dir)
+	}
+	return w.images
 }
 
 // previewText is what the preview is given: a note as it is, its links
